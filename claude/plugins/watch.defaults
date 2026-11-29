@@ -1,0 +1,8 @@
+# Managed by CLAUDE-MASTER-SETUP. No API keys here. Copied to %USERPROFILE%\.config\watch\.env
+WATCH_ENGINE="local"
+WATCH_DETAIL="efficient"
+WATCH_WHISPER_BACKEND="none"
+WATCH_SUB_LANG="auto"
+WATCH_COOKIES_FILE=""
+WATCH_COOKIES_FROM_BROWSER=""
+SETUP_COMPLETE="true"

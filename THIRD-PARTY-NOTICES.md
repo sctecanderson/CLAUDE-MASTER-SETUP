@@ -1,0 +1,23 @@
+# Third-party notices
+
+Conteúdo de terceiros **versionado** neste repositório, sem modificações e conferido por hash (`manifest.json` → `treeSha256`):
+
+| Componente | Origem (commit) | Licença | Arquivos de licença / créditos |
+|---|---|---|---|
+| `frontend-design`, `webapp-testing`, `canvas-design` | anthropics/skills (`e4bb5d9`) | Apache-2.0 | `LICENSE.txt` em cada pasta |
+| Fontes do `canvas-design` | autores listados em cada `*-OFL.txt` | SIL Open Font License 1.1 | `claude/skills/canvas-design/canvas-fonts/*-OFL.txt` |
+| `vercel-react-best-practices` | vercel-labs/agent-skills (`5a37a63`) | MIT (declarada no frontmatter do `SKILL.md`; o repositório não tem LICENSE) | frontmatter `license: MIT` |
+| `copywriting`, `product-marketing`, `ad-creative`, `video`, `social`, `cro`, `seo-audit` | coreyhaines31/marketingskills (`2bf95ed`) | MIT | LICENSE do repositório de origem |
+| `caveman` (só o SKILL.md) | JuliusBrussee/caveman (`v5.0.0`) | Apache-2.0 / MIT. "Caveman" é marca de Julius Brussee | `claude/skills/caveman/NOTICE.md` |
+| Plugin `watch` | bradautomates/claude-video (`03ceb42`, v0.3.2) | MIT © 2026 Bradley Bonanno | `claude/plugins/claude-video/LICENSE` |
+
+**Não versionados** (o instalador baixa do commit fixado e confere o hash):
+
+| Componente | Origem (commit) | Situação |
+|---|---|---|
+| `web-design-guidelines` | vercel-labs/agent-skills (`5a37a63`) | MIT declarada no README do repositório (sem arquivo LICENSE); instalada por padrão |
+| `remotion-best-practices` | remotion-dev/skills (`a3f4098`) | sem licença nem termos declarados: **opcional, desabilitada por padrão**, só com autorização do usuário |
+
+**Ferramentas instaladas pelo winget** (não redistribuídas aqui): Claude Code (Anthropic), Git, Node.js, Python, FFmpeg (build gyan.dev), yt-dlp, Deno, RTK (Apache-2.0 + rtk-engine BUSL-1.1), ripgrep. Cada uma mantém sua licença.
+
+**Remotion (por projeto, não instalado globalmente):** gratuito para pessoas físicas e empresas de até 3 pessoas. Empresas maiores precisam de Company License (Creators: US$ 25/mês por assento; Automators: por render, mínimo de US$ 100/mês). Fonte: remotion.dev/docs/license/pricing (consultado em 2026-11-29).

@@ -1,0 +1,22 @@
+{
+  "profile": "work",
+  "description": "PC do trabalho: tambem produz videos de marketing e web. Sem admin presumido: pacotes de maquina usam a alternativa por usuario (Git user scope, Node via fnm). FFmpeg e Remotion incluidos. Remotion em empresa com mais de 3 pessoas exige Company License.",
+  "allowMachineScope": false,
+  "useUserAlternatives": true,
+  "groups": [
+    "base",
+    "media",
+    "tokens"
+  ],
+  "skillGroups": [
+    "core",
+    "web",
+    "video",
+    "marketing"
+  ],
+  "rtk": true,
+  "plugins": [
+    "watch"
+  ],
+  "optionalSkills": []
+}

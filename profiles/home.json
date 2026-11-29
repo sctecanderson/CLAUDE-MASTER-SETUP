@@ -1,0 +1,21 @@
+{
+  "profile": "home",
+  "description": "Computador pessoal: admin disponivel. Web, video, marketing e tokens.",
+  "allowMachineScope": true,
+  "groups": [
+    "base",
+    "media",
+    "tokens"
+  ],
+  "skillGroups": [
+    "core",
+    "web",
+    "video",
+    "marketing"
+  ],
+  "rtk": true,
+  "plugins": [
+    "watch"
+  ],
+  "optionalSkills": []
+}

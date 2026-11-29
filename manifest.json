@@ -1,0 +1,346 @@
+{
+  "name": "CLAUDE-MASTER-SETUP",
+  "version": "1.0.0",
+  "phase": "06-final-validation",
+  "paths": {
+    "claudeHome": "%USERPROFILE%\\.claude",
+    "backupRoot": "%USERPROFILE%\\.claude-backups",
+    "rtkConfig": "%APPDATA%\\rtk"
+  },
+  "packages": [
+    {
+      "id": "Anthropic.ClaudeCode",
+      "scope": "user",
+      "command": "claude",
+      "minVersion": "2.1.0",
+      "group": "base"
+    },
+    {
+      "id": "Git.Git",
+      "scope": "machine",
+      "command": "git",
+      "minVersion": "2.40",
+      "group": "base",
+      "userAlternative": {
+        "id": "Git.Git",
+        "scope": "user"
+      }
+    },
+    {
+      "id": "OpenJS.NodeJS.LTS",
+      "scope": "machine",
+      "command": "node",
+      "minVersion": "20.0",
+      "group": "base",
+      "userAlternative": {
+        "id": "Schniz.fnm",
+        "scope": "user",
+        "post": [
+          "fnm install --lts",
+          "fnm default lts-latest"
+        ],
+        "note": "Node via fnm (no admin). If node is not found in a new terminal, add to $PROFILE: fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression",
+        "addToUserPath": "%APPDATA%/fnm/aliases/default"
+      }
+    },
+    {
+      "id": "Python.Python.3.14",
+      "scope": "user",
+      "command": "python",
+      "minVersion": "3.12",
+      "group": "base",
+      "override": "/quiet InstallAllUsers=0 PrependPath=1 Include_launcher=1 Include_test=0"
+    },
+    {
+      "id": "Gyan.FFmpeg",
+      "scope": "user",
+      "command": "ffmpeg",
+      "minVersion": "7.0",
+      "group": "media",
+      "versionArgs": "-version"
+    },
+    {
+      "id": "yt-dlp.yt-dlp",
+      "scope": "user",
+      "command": "yt-dlp",
+      "minVersion": "2026.01.01",
+      "group": "media"
+    },
+    {
+      "id": "DenoLand.Deno",
+      "scope": "user",
+      "command": "deno",
+      "minVersion": "2.0",
+      "group": "media",
+      "note": "yt-dlp JS runtime for YouTube"
+    },
+    {
+      "id": "rtk-ai.rtk",
+      "scope": "user",
+      "command": "rtk",
+      "minVersion": "1.2.1",
+      "group": "tokens"
+    },
+    {
+      "id": "BurntSushi.ripgrep.MSVC",
+      "scope": "user",
+      "command": "rg",
+      "minVersion": "14.0",
+      "group": "tokens"
+    }
+  ],
+  "projectLocalOnly": {
+    "note": "Never installed globally. Install inside each project that needs them.",
+    "npm": [
+      "gsap",
+      "motion",
+      "three",
+      "@react-three/fiber",
+      "@react-three/drei",
+      "remotion",
+      "@remotion/cli",
+      "@google/model-viewer"
+    ],
+    "python": [
+      "playwright (per-project venv: python -m venv .venv; pip install playwright; python -m playwright install chromium) - used by webapp-testing"
+    ],
+    "remotion": {
+      "validatedVersion": "4.0.547",
+      "validatedNode": "26.13.1",
+      "license": "Free for individuals and companies up to 3 people; larger companies need a Company License (remotion.dev/docs/license/pricing)",
+      "commercial": "Free License: individuals and companies up to 3 people. Larger companies: Company License (Creators USD 25/month/seat, or Automators per render, min USD 100/month). Check before commercial use on the work PC."
+    }
+  },
+  "sources": {
+    "anthropics/skills": {
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "license": "Apache-2.0 (per-skill LICENSE.txt; canvas fonts OFL)"
+    },
+    "vercel-labs/agent-skills": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "license": "MIT declared in README (no LICENSE file). Not redistributed here: web-design-guidelines downloaded at install"
+    },
+    "remotion-dev/skills": {
+      "commit": "a3f4098a2afd0e13f6a6f8c8760e275f75457ea9",
+      "license": "none declared: remotion-best-practices optional, disabled by default, downloaded only when authorized"
+    },
+    "coreyhaines31/marketingskills": {
+      "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT"
+    },
+    "JuliusBrussee/caveman": {
+      "commit": "v5.0.0",
+      "license": "Apache-2.0 / MIT"
+    },
+    "bradautomates/claude-video": {
+      "commit": "03ceb42f7fa2c4439aca01752118044baabffb8f",
+      "license": "MIT",
+      "version": "0.3.2"
+    }
+  },
+  "claude": {
+    "claudeMd": {
+      "source": "claude/CLAUDE.md",
+      "mode": "managed-block",
+      "begin": "<!-- CLAUDE-MASTER-SETUP:BEGIN",
+      "end": "<!-- CLAUDE-MASTER-SETUP:END"
+    },
+    "skills": [
+      {
+        "name": "token-discipline",
+        "group": "core",
+        "origin": "local"
+      },
+      {
+        "name": "caveman",
+        "group": "core",
+        "origin": "JuliusBrussee/caveman",
+        "treeSha256": "93f9144eb06452233b1e0af7f92daa1a1f6437dcb474cf55095c92dff55fe7e6"
+      },
+      {
+        "name": "frontend-design",
+        "group": "web",
+        "origin": "anthropics/skills",
+        "treeSha256": "19de668f2da4a0cd78cce1a5e7e10094ac01d0feb80bcc7190fee085ce49df32"
+      },
+      {
+        "name": "webapp-testing",
+        "group": "web",
+        "origin": "anthropics/skills",
+        "treeSha256": "564acfdb5fc84463905a3c4e2562cb325ae6ffaf2a4bac92d93777373363501f"
+      },
+      {
+        "name": "canvas-design",
+        "group": "web",
+        "origin": "anthropics/skills",
+        "treeSha256": "1f226733db2459fe1f229f702e203d57fc29663a0ec4b7fc0d466b4b9a984ced"
+      },
+      {
+        "name": "vercel-react-best-practices",
+        "group": "web",
+        "origin": "vercel-labs/agent-skills",
+        "treeSha256": "06c92a29e848b85ceb9b0367d4384f67c51c20b0013dd29679a3d5163e8a34b7"
+      },
+      {
+        "name": "web-design-guidelines",
+        "group": "web",
+        "origin": "vercel-labs/agent-skills",
+        "treeSha256": "e6d5d193937379d601baafb394340515ccfa90138a8102536870b282f572c519",
+        "fetch": {
+          "repo": "vercel-labs/agent-skills",
+          "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+          "path": "skills/web-design-guidelines"
+        },
+        "redistribute": false,
+        "license": "MIT (declared in the vercel-labs/agent-skills README; no LICENSE file)"
+      },
+      {
+        "name": "web-motion-design",
+        "group": "web",
+        "origin": "local"
+      },
+      {
+        "name": "ecommerce-premium",
+        "group": "web",
+        "origin": "local"
+      },
+      {
+        "name": "remotion-best-practices",
+        "group": "video",
+        "origin": "remotion-dev/skills",
+        "treeSha256": "367053c2d35e8b20f16a03d6f4dcdd5b731433ed1631f3e74591a71cb2749602",
+        "fetch": {
+          "repo": "remotion-dev/skills",
+          "commit": "a3f4098a2afd0e13f6a6f8c8760e275f75457ea9",
+          "path": "skills/remotion-best-practices"
+        },
+        "redistribute": false,
+        "optional": true,
+        "enabledByDefault": false,
+        "requiresAuthorization": "remotion-dev/skills declares no license or usage terms; enable only after the owner authorizes (profile optionalSkills or install.ps1 -IncludeOptional remotion-best-practices)"
+      },
+      {
+        "name": "video-marketing-studio",
+        "group": "video",
+        "origin": "local"
+      },
+      {
+        "name": "copywriting",
+        "group": "marketing",
+        "origin": "coreyhaines31/marketingskills",
+        "treeSha256": "e2111226bb7a75782172ac78b400a5ea2b4cd58f090d909e5a39a299fa8c245b"
+      },
+      {
+        "name": "product-marketing",
+        "group": "marketing",
+        "origin": "coreyhaines31/marketingskills",
+        "treeSha256": "48665d458dd8421ea8efe7c8d462c734b3d1784bc1a1eced5574ca985117ee6e"
+      },
+      {
+        "name": "ad-creative",
+        "group": "marketing",
+        "origin": "coreyhaines31/marketingskills",
+        "treeSha256": "a0da8dbc33eb42dea16d3c7b5c6dc1a998139561ee051ca898b1b9c79c8d4bf7"
+      },
+      {
+        "name": "video",
+        "group": "marketing",
+        "origin": "coreyhaines31/marketingskills",
+        "treeSha256": "8677c7d96d51ea73a5c92464058d60b8f50743cca794e05e6aa108f48f218b9c"
+      },
+      {
+        "name": "social",
+        "group": "marketing",
+        "origin": "coreyhaines31/marketingskills",
+        "treeSha256": "f2ea05405b05de62d9f3e391aadab55e4545b464f28648ae2db423dbe0a3c533"
+      },
+      {
+        "name": "cro",
+        "group": "marketing",
+        "origin": "coreyhaines31/marketingskills",
+        "treeSha256": "81c19059a6d0601ce8e8acfc58fd117872de2f5e6e060c0ac6158b1315f0ed99"
+      },
+      {
+        "name": "seo-audit",
+        "group": "marketing",
+        "origin": "coreyhaines31/marketingskills",
+        "treeSha256": "43853d259063b17a6697aef69da670cfe8cc2c10a2b46145a12cedb8507425d2"
+      }
+    ],
+    "providedElsewhere": {
+      "skill-creator": "already synced from the claude.ai account (anthropic-skills:skill-creator); not vendored to avoid duplicate"
+    },
+    "settingsEnv": {
+      "RTK_TELEMETRY_DISABLED": "1"
+    },
+    "rtk": {
+      "init": [
+        "init",
+        "-g",
+        "--auto-patch",
+        "--no-trust-filters"
+      ],
+      "uninstall": [
+        "init",
+        "-g",
+        "--uninstall"
+      ],
+      "expectedHook": "rtk hook claude"
+    },
+    "plugins": [
+      {
+        "name": "watch",
+        "id": "watch@claude-video",
+        "group": "video",
+        "marketplaceName": "claude-video",
+        "auditedCommit": "03ceb42f7fa2c4439aca01752118044baabffb8f",
+        "config": {
+          "source": "claude/plugins/watch.defaults",
+          "target": ".config/watch/.env"
+        },
+        "expect": {
+          "WATCH_ENGINE": "local",
+          "WATCH_DETAIL": "efficient",
+          "WATCH_WHISPER_BACKEND": "none",
+          "WATCH_COOKIES_FROM_BROWSER": ""
+        },
+        "usage": "--max-frames 30 --resolution 512 (raise resolution only to read text)",
+        "notInstalled": [
+          "WhisperX",
+          "Gemini/OpenAI/Groq keys"
+        ],
+        "version": "0.3.2",
+        "marketplacePath": "claude/plugins/claude-video",
+        "treeSha256": "b5cce73e77295bc87a3e5c2618f362157abbb5292980dd7cc48d6ddfd0bad4d1",
+        "update": "Controlled: fetch a new commit with installer/lib/vendor.mjs into claude/plugins/claude-video, review the diff, update auditedCommit/version/treeSha256, then run installer/update.ps1"
+      }
+    ],
+    "removed": {
+      "brand-guidelines": "Anthropic brand only; removed in phase 06. Each project uses its own docs/BRAND.md"
+    }
+  },
+  "templates": {
+    "projectMemory": "templates/project-memory",
+    "files": [
+      "CLAUDE.md",
+      "PROJECT-MAP.md",
+      "CHECKPOINT.md",
+      "DECISIONS.md",
+      "BRAND.md",
+      "ASSETS-INDEX.md"
+    ]
+  },
+  "neverVersion": [
+    ".credentials.json",
+    ".claude.json",
+    "projects/",
+    "sessions/",
+    "history.jsonl",
+    "file-history/",
+    "paste-cache/",
+    "shell-snapshots/",
+    "session-env/",
+    "*.log",
+    ".env"
+  ]
+}

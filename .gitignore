@@ -1,0 +1,64 @@
+# --- Secrets and private config ---
+.credentials.json
+.claude.json
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.pfx
+cookies*.txt
+settings.local.json
+
+# --- Claude Code state, history, sessions, caches ---
+projects/
+sessions/
+session-env/
+history.jsonl
+file-history/
+paste-cache/
+shell-snapshots/
+todos/
+cache/
+plugins/cache/
+__pycache__/
+*.pyc
+
+# --- Backups and logs ---
+backups/
+.claude-backups/
+*.bak
+*.log
+*.partial/
+
+# --- Third-party skills without a declared license: downloaded at install (see manifest.json) ---
+claude/skills/remotion-best-practices/
+claude/skills/web-design-guidelines/
+
+# --- Dependencies, builds, renders, heavy media and models ---
+node_modules/
+.venv/
+venv/
+dist/
+out/
+build/
+.remotion/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.glb
+*.gltf
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.gguf
+*.bin
+
+# --- Client projects never live here ---
+projects-clients/
+clients/

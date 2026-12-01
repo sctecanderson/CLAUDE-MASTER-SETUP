@@ -33,7 +33,7 @@ powershell -ExecutionPolicy Bypass -File installer\backup.ps1                   
 powershell -ExecutionPolicy Bypass -File installer\rollback.ps1 -DryRun             # mostra o que voltaria (último backup)
 powershell -ExecutionPolicy Bypass -File installer\rollback.ps1 -Backup "<pasta>"   # restaura; -UninstallRtk remove o binário
 ```
-O rollback é cirúrgico: cria um backup do estado atual e desfaz só o que o setup adicionou (hook RTK, variável de env, plugin e marketplace, bloco gerenciado do CLAUDE.md, skills gerenciadas). Ele não sobrescreve o `settings.json` nem o `CLAUDE.md` inteiros e não toca em credenciais, outros marketplaces, filtros do RTK ou configuração pessoal do Watch.
+O rollback é cirúrgico: cria um backup do estado atual e desfaz só o que o setup adicionou (hook RTK, variável de env, plugin e marketplace, bloco gerenciado do CLAUDE.md, skills e subagentes gerenciados, modelo padrão gravado pelo setup). Ele não sobrescreve o `settings.json` nem o `CLAUDE.md` inteiros e não toca em credenciais, outros marketplaces, filtros do RTK ou configuração pessoal do Watch.
 
 ## 4. Skills (ativação automática)
 O Claude Code escolhe a skill pela descrição. Também dá para chamar com `/nome`. Lista completa em `SKILLS-INDEX.md`:
@@ -43,8 +43,18 @@ O Claude Code escolhe a skill pela descrição. Também dá para chamar com `/no
 - Bibliotecas como GSAP, Three.js e Remotion são instaladas **só dentro do projeto**.
 - Remotion é pago para empresas com mais de 3 pessoas (ver `THIRD-PARTY-NOTICES.md`).
 
+## 4b. Roteamento de modelos
+
+A sessão principal roda em **Sonnet** (`"model": "sonnet"` no `settings.json`, gravado só se não houver escolha pessoal). Três subagentes em `%USERPROFILE%\.claude\agents` trocam de modelo de verdade, pelo campo `model` de cada um:
+- `opus-architect` (Opus): arquitetura, segurança, auth, Supabase/RLS, concorrência, bugs persistentes; devolve diagnóstico e plano.
+- `sonnet-builder` (Sonnet): implementa um plano aprovado quando a sessão estiver em Opus.
+- `haiku-scout` (Haiku): consultas pontuais e baratas.
+
+Detalhes, como verificar o modelo usado e as limitações: [MODEL-ROUTING.md](MODEL-ROUTING.md).
+
 ## 5. Economia de tokens
 - O RTK comprime automaticamente a saída dos comandos rodados pelo Bash (git, npm, testes). Para ver a saída bruta: `rtk bypass <cmd>`. Para ver a economia: `rtk gain`.
+- Privacidade: o instalador roda `rtk telemetry disable` (vale para qualquer terminal) e grava `RTK_TELEMETRY_DISABLED=1` no `settings.json`. As estatísticas locais do `rtk gain` continuam funcionando.
 - Modos: `/token-discipline eco|balanced|quality` (BALANCED é o padrão). Respostas curtas: `/caveman`; "stop caveman" desliga.
 - As regras permanentes estão no bloco gerenciado do `%USERPROFILE%\.claude\CLAUDE.md`, em `claude/CLAUDE.md`.
 
@@ -60,4 +70,4 @@ powershell -ExecutionPolicy Bypass -File installer\new-project-memory.ps1 -Path 
 Cria `CLAUDE.md` e `docs\` (PROJECT-MAP, CHECKPOINT, DECISIONS, BRAND, ASSETS-INDEX) sem sobrescrever nada. A identidade visual de cada projeto fica só no **`docs\BRAND.md`** dele.
 
 ## Arquivos
-`manifest.json` (fonte da verdade: pacotes, versões mínimas, skills, hashes, licenças) · `profiles/` · `claude/` (CLAUDE.md, skills, plugins) · `templates/project-memory/` · `installer/` · relatórios `*-REPORT.md` · `SKILLS-INDEX.md` · `THIRD-PARTY-NOTICES.md`.
+`manifest.json` (fonte da verdade: pacotes, versões mínimas, skills, hashes, licenças) · `profiles/` · `claude/` (CLAUDE.md, skills, agents, plugins) · `templates/project-memory/` · `installer/` · relatórios `*-REPORT.md` · `MODEL-ROUTING.md` · `SKILLS-INDEX.md` · `THIRD-PARTY-NOTICES.md`.

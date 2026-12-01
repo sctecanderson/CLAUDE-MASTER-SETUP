@@ -1,9 +1,10 @@
 <#
-.SYNOPSIS  Idempotent install of CLAUDE-MASTER-SETUP: packages, RTK, CLAUDE.md block, skills, plugins.
+.SYNOPSIS  Idempotent install of CLAUDE-MASTER-SETUP: packages, RTK, CLAUDE.md block, skills, model-router subagents, plugins.
 .EXAMPLE   powershell -ExecutionPolicy Bypass -File installer\install.ps1 -Profile work -DryRun -PlanAll
 .EXAMPLE   powershell -ExecutionPolicy Bypass -File installer\install.ps1 -Profile home
-.NOTES     Never reinstalls a command already on PATH. Backs up before writing. Skips skill folders and
-           plugin configs that were not created by this setup (unless -Force).
+.NOTES     Never reinstalls a command already on PATH. Backs up before writing. Skips skill folders, subagent
+           files and plugin configs that were not created by this setup, and keeps a personal default model
+           in settings.json (unless -Force).
 #>
 [CmdletBinding()]
 param(
@@ -11,7 +12,7 @@ param(
   [switch]$DryRun,
   [switch]$SkipPackages,
   [switch]$PlanAll,   # DryRun only: plan as if no package were installed (to review a fresh machine)
-  [switch]$Force,     # replace skill folders / plugin config not created by this setup
+  [switch]$Force,     # replace skill folders / subagents / plugin config not created by this setup; replace a personal default model
   [string[]]$IncludeOptional = @()   # optional skills explicitly authorized for this run (e.g. remotion-best-practices)
 )
 . (Join-Path $PSScriptRoot 'lib\common.ps1')
@@ -94,6 +95,7 @@ $pluginList = @($m.claude.plugins | Where-Object { $p.plugins -contains $_.name 
 if ($DryRun) {
   Write-Step 'DryRun: RTK preview (nothing written)'
   if (Get-Command rtk -ErrorAction SilentlyContinue) { & rtk init -g --dry-run | Select-String -Pattern 'would|Nothing' }
+  if ($p.rtk) { Write-Step 'DryRun: would run rtk telemetry disable (privacy, all terminals)' }
   Write-Step "DryRun: would back up, merge CLAUDE.md block, set env: $(($m.claude.settingsEnv.PSObject.Properties.Name) -join ', ')"
   Write-Step "DryRun: $($skillList.Count) skills ($($p.skillGroups -join ', ')):"
   foreach ($s in $skillList) {
@@ -103,6 +105,17 @@ if ($DryRun) {
     $src = 'repo'; if ($s.fetch) { $src = "download $($s.fetch.repo)@$($s.fetch.commit.Substring(0,7))" }
     Write-Host ("  {0,-28} {1,-10} {2,-8} {3}" -f $s.name, $s.group, $state, $src)
   }
+  Write-Step "DryRun: $(@($m.claude.agents).Count) subagents -> %USERPROFILE%\.claude\agents"
+  foreach ($a in @($m.claude.agents)) {
+    $to = Join-Path $script:ClaudeHome "agents\$($a.name).md"; $from = Join-Path $script:RepoRoot "claude\agents\$($a.name).md"
+    $state = 'new'
+    if (Test-Path $to) {
+      if (-not (Test-AgentManaged $a.name)) { $state = 'CONFLICT (unmanaged, will skip)' }
+      elseif ((Get-FileHash $to).Hash -eq (Get-FileHash $from).Hash) { $state = 'ok' } else { $state = 'update' }
+    }
+    Write-Host ("  {0,-28} {1,-10} {2}" -f $a.name, $a.model, $state)
+  }
+  Write-Step "DryRun: default model '$($m.claude.settingsModel)' only if settings.json has no personal model"
   foreach ($o in $optOff) { Write-Host ("  {0,-28} {1,-10} disabled (optional; needs authorization: -IncludeOptional {0})" -f $o.name, $o.group) }
   foreach ($pl in $pluginList) {
     Write-Step "DryRun: plugin $($pl.id) $($pl.version) from local marketplace $($pl.marketplacePath); config -> %USERPROFILE%\$($pl.config.target) (kept if personal)"
@@ -123,6 +136,9 @@ if ($p.rtk) {
   Write-Step 'rtk init -g'
   & rtk @($m.claude.rtk.init)
   if ($LASTEXITCODE -ne 0) { throw "rtk init failed (exit $LASTEXITCODE). Backup: $backup" }
+  # Privacy: telemetry off in every terminal, not only inside Claude Code (env var below). Idempotent.
+  & rtk telemetry disable | Out-Null
+  if ($LASTEXITCODE -ne 0) { Write-Warning "rtk telemetry disable exit $LASTEXITCODE; run it manually" } else { Write-Host '  ok      rtk telemetry disabled' }
 }
 
 # 4. Global CLAUDE.md: replace or append only the managed block; user content is preserved.
@@ -178,6 +194,21 @@ foreach ($r in @($m.claude.removed.PSObject.Properties.Name) + @($optOff | ForEa
   if (Test-SkillManaged $r) { Remove-Item -Recurse -Force (Join-Path $script:ClaudeHome "skills\$r"); Write-Host "  removed $r (retired, was managed by this setup)" }
 }
 
+# 5c. Model-router subagents (one .md per agent). Identical file -> untouched; personal file with the same name -> kept.
+$agentDir = Join-Path $script:ClaudeHome 'agents'
+foreach ($a in @($m.claude.agents)) {
+  $from = Join-Path $script:RepoRoot "claude\agents\$($a.name).md"
+  if (-not (Test-Path $from)) { Write-Warning "  skip    agent $($a.name): source file missing"; continue }
+  $to = Join-Path $agentDir "$($a.name).md"
+  if ((Test-Path $to) -and -not (Test-AgentManaged $a.name) -and -not $Force) {
+    Write-Warning "  skip    agent $($a.name): existing personal subagent with the same name (use -Force to replace)"; continue
+  }
+  if ((Test-Path $to) -and ((Get-FileHash $to).Hash -eq (Get-FileHash $from).Hash)) { Write-Host "  ok      agent $($a.name) ($($a.model))"; continue }
+  New-Item -ItemType Directory -Force $agentDir | Out-Null
+  Copy-Item -Force $from $to
+  Write-Host "  agent   $($a.name) ($($a.model))"
+}
+
 # 6. Plugins from the local, pinned marketplace (same as /plugin marketplace add + /plugin install).
 foreach ($pl in $pluginList) {
   $mp = Join-Path $script:RepoRoot $pl.marketplacePath
@@ -209,6 +240,13 @@ if ($pairs.Count -gt 0) {
   if ($LASTEXITCODE -ne 0) { throw "settings env merge failed. Backup: $backup" }
 }
 
-Write-Step "Done. Backup: $backup. Restart Claude Code to load skills/plugins."
+# 7b. Default main-session model (top-level "model"): written only when absent; a personal choice is kept unless -Force.
+if ($m.claude.settingsModel) {
+  $ma = @((Join-Path $script:ClaudeHome 'settings.json'), 'set', $m.claude.settingsModel); if ($Force) { $ma += '--force' }
+  & node (Join-Path $PSScriptRoot 'lib\settings-model.mjs') @ma
+  if ($LASTEXITCODE -ne 0) { throw "settings model merge failed. Backup: $backup" }
+}
+
+Write-Step "Done. Backup: $backup. Restart Claude Code to load skills, subagents and plugins."
 & (Join-Path $PSScriptRoot 'doctor.ps1') -Profile $ProfileName
 exit $LASTEXITCODE

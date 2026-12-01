@@ -27,6 +27,7 @@ function Write-Utf8NoBom([string]$Path, [string]$Text) {
 function Write-Step([string]$Msg) { Write-Host "==> $Msg" }
 
 $script:SkillMarker = '.cms-managed'
+$script:AgentMarker = '<!-- managed by CLAUDE-MASTER-SETUP -->'
 $script:ManagedConfigHeader = '# Managed by CLAUDE-MASTER-SETUP'
 
 function Assert-Command([string]$Name, [string]$Hint) {
@@ -73,6 +74,16 @@ function Test-SkillManaged([string]$Name) {
   return $false
 }
 
+# True when the installed subagent file belongs to this setup: carries the marker, or equals the repo copy.
+function Test-AgentManaged([string]$Name) {
+  $to = Join-Path $script:ClaudeHome "agents\$Name.md"
+  if (-not (Test-Path $to)) { return $false }
+  if ((Get-Content -Raw -Encoding UTF8 $to).Contains($script:AgentMarker)) { return $true }
+  $from = Join-Path $script:RepoRoot "claude\agents\$Name.md"
+  if (Test-Path $from) { return ((Get-FileHash $to).Hash -eq (Get-FileHash $from).Hash) }
+  return $false
+}
+
 # Files and folders that the setup touches. Skills come from the manifest. Used by backup and rollback.
 function Get-ManagedItems {
   $items = @(
@@ -87,6 +98,9 @@ function Get-ManagedItems {
   if ($mf.claude.removed) { $names += @($mf.claude.removed.PSObject.Properties.Name) }   # retired skills are backed up too
   foreach ($n in ($names | Select-Object -Unique)) {
     $items += @{ Key="skills\$n"; Path=(Join-Path $script:ClaudeHome "skills\$n") }
+  }
+  foreach ($a in @($mf.claude.agents)) {
+    if ($a) { $items += @{ Key="agents\$($a.name).md"; Path=(Join-Path $script:ClaudeHome "agents\$($a.name).md") } }
   }
   $items
 }

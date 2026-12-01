@@ -19,6 +19,9 @@ powershell -ExecutionPolicy Bypass -File installer\new-project-memory.ps1 -Path 
 
 | Quero… | Comando |
 |---|---|
+| Análise complexa no Opus (diagnóstico + plano) | "use o opus-architect para …" (também delega sozinho) |
+| Consulta pontual barata no Haiku | "use o haiku-scout para achar …" |
+| Ver uso por modelo | `/usage` · detalhes em `MODEL-ROUTING.md` |
 | Mudar o nível de economia | `/token-discipline eco` · `balanced` (padrão) · `quality` · `status` |
 | Respostas bem curtas | `/caveman` · desligar: "stop caveman" |
 | Analisar um vídeo | `/watch <arquivo ou URL> --max-frames 30 --resolution 512` |

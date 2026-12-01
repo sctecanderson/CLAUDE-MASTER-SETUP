@@ -104,6 +104,21 @@ foreach ($k in $keys) {
   }
 }
 
+# 6b. Subagents: only files created by this setup are removed or restored from the backup.
+foreach ($a in @($m.claude.agents)) {
+  if (-not $a) { continue }
+  $k = "agents\$($a.name).md"; $live = Join-Path $script:ClaudeHome $k
+  if ((Test-Path $live) -and -not (Test-AgentManaged $a.name)) { Write-Host "  keep    $k (not created by this setup)"; continue }
+  if ($existed[$k]) { Write-Host "  restore $k"; if (-not $DryRun) { Copy-Item -Force (Join-Path $Backup $k) $live } }
+  elseif (Test-Path $live) { Write-Host "  remove  $k (created by this setup)"; if (-not $DryRun) { Remove-Item -Force $live } }
+}
+
+# 6c. Default model: removed only if the backup had none and the value is still the one this setup writes.
+if ($m.claude.settingsModel -and (Test-Path $settingsPath) -and ($savedSettings -notmatch '"model"\s*:')) {
+  if ($DryRun) { Write-Host "  would   unset model '$($m.claude.settingsModel)' if unchanged" }
+  else { & node (Join-Path $PSScriptRoot 'lib\settings-model.mjs') $settingsPath 'unset-if' $m.claude.settingsModel }
+}
+
 if ($UninstallRtk) {
   Write-Host '  winget uninstall rtk-ai.rtk'
   if (-not $DryRun) { & winget uninstall --id rtk-ai.rtk --exact --disable-interactivity }

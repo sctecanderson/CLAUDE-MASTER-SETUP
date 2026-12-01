@@ -65,6 +65,25 @@ foreach ($s in $m.claude.skills) {
 foreach ($r in $m.claude.removed.PSObject.Properties.Name) {
   Test-Check "removed skill $r absent" (-not (Test-SkillManaged $r)) ''
 }
+# Model-router subagents: present, same name in frontmatter, expected model, managed by this setup.
+foreach ($a in @($m.claude.agents)) {
+  if (-not $a) { continue }
+  $f = Join-Path $script:ClaudeHome "agents\$($a.name).md"
+  $ok = Test-Path $f; $detail = $a.model
+  if ($ok) {
+    $t = Get-Content -Raw -Encoding UTF8 $f
+    if ($t -notmatch "(?m)^name:\s*$([regex]::Escape($a.name))\s*$") { $ok = $false; $detail = 'frontmatter name differs' }
+    elseif ($t -notmatch "(?m)^model:\s*$([regex]::Escape($a.model))\s*$") { $ok = $false; $detail = "model is not $($a.model)" }
+    elseif (-not (Test-AgentManaged $a.name)) { $detail = "$($a.model), personal file (not managed)" }
+  }
+  Test-Check "agent $($a.name)" $ok $detail
+}
+if ($m.claude.settingsModel) {
+  $cur = $null; if ($settings) { $cur = $settings.model }
+  $d = "settings.json model: $cur"; if ($cur -and $cur -ne $m.claude.settingsModel) { $d = "personal choice kept: $cur" }
+  Test-Check "default model set ($($m.claude.settingsModel) recommended)" ([bool]$cur) $d
+}
+
 # Same skill name also delivered by the claude.ai account sync -> duplicate.
 $synced = @()
 $sd = Join-Path $script:ClaudeHome 'skills\synced'

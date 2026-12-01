@@ -1,6 +1,6 @@
 {
   "name": "CLAUDE-MASTER-SETUP",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "phase": "06-final-validation",
   "paths": {
     "claudeHome": "%USERPROFILE%\\.claude",
@@ -267,6 +267,24 @@
         "treeSha256": "43853d259063b17a6697aef69da670cfe8cc2c10a2b46145a12cedb8507425d2"
       }
     ],
+    "agents": [
+      {
+        "name": "opus-architect",
+        "model": "opus",
+        "role": "architecture, security, auth, Supabase/RLS/RPC, concurrency, persistent bugs; read-only diagnosis + plan"
+      },
+      {
+        "name": "sonnet-builder",
+        "model": "sonnet",
+        "role": "implements an approved plan when the main session runs on Opus"
+      },
+      {
+        "name": "haiku-scout",
+        "model": "haiku",
+        "role": "targeted lookups, extraction, classification, simple logs, short summaries; read-only"
+      }
+    ],
+    "settingsModel": "sonnet",
     "providedElsewhere": {
       "skill-creator": "already synced from the claude.ai account (anthropic-skills:skill-creator); not vendored to avoid duplicate"
     },

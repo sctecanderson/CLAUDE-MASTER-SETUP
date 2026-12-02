@@ -2,13 +2,14 @@
 
 Todas as skills ficam em `%USERPROFILE%\.claude\skills\<nome>` e são ativadas pela **descoberta nativa** do Claude Code. O modelo lê só o `description` de cada uma e carrega o corpo quando a tarefa combina; também dá para chamar com `/<nome>`. Não há roteador nem agente extra. Instalação e verificação: `installer\install.ps1` / `installer\doctor.ps1` (hash da pasta inteira conferido para tudo de terceiros).
 
-Legenda de origem: **A** = anthropics/skills@`e4bb5d9` (Apache-2.0) · **V** = vercel-labs/agent-skills@`5a37a63` · **R** = remotion-dev/skills@`a3f4098` · **M** = coreyhaines31/marketingskills@`2bf95ed` (MIT) · **C** = JuliusBrussee/caveman@v5.0.0 · **L** = própria (local).
+Legenda de origem: **A** = anthropics/skills@`e4bb5d9` (Apache-2.0) · **V** = vercel-labs/agent-skills@`5a37a63` · **R** = remotion-dev/skills@`a3f4098` · **M** = coreyhaines31/marketingskills@`2bf95ed` (MIT) · **C** = JuliusBrussee/caveman@v5.0.0 · **L** = própria (local) · **H** = blader/humanizer v4.0.0 (MIT, zip fornecido) · **U** = caldoai/skills@`d5b68da` (MIT).
 
 ## Núcleo (grupo `core`)
 | Skill | Versão | Fonte | Finalidade | Ativação |
 |---|---|---|---|---|
 | `token-discipline` | 1 | L | Modos ECO / BALANCED (padrão) / QUALITY | `/token-discipline eco\|balanced\|quality\|status`, "modo eco" |
 | `caveman` | 5.0.0 | C | Respostas curtas (nível moderado) | só manual: `/caveman`; "stop caveman" desliga |
+| `humanizer` | 4.0.0 | H (MIT; adaptação local: manual + guarda de texto comercial) | Remove marcas de texto "de IA" sem mudar o conteúdo | só manual: `/humanizer`. Em texto comercial preserva argumentos de venda, CTAs, ofertas, preços, dados técnicos, SEO e marca |
 
 ## Web e design (grupo `web`)
 | Skill | Versão | Fonte | Finalidade | Ativação |
@@ -20,6 +21,7 @@ Legenda de origem: **A** = anthropics/skills@`e4bb5d9` (Apache-2.0) · **V** = v
 | `web-design-guidelines` | 1.1.0 | V (MIT declarada no README; sem arquivo LICENSE: baixada na instalação, não versionada) | Revisão de UI contra as Web Interface Guidelines (regras embutidas em `references/command.md`, fixadas no commit `434b7f9` de vercel-labs/web-interface-guidelines; sem rede) | "revise minha UI", "acessibilidade", "audite o design" |
 | `web-motion-design` | 1 | L | GSAP/ScrollTrigger, Motion, CSS/View Transitions, Three.js/R3F, parallax, reduced-motion | criar ou revisar animação web |
 | `ecommerce-premium` | 1 | L | Catálogo, hover, galeria, ficha técnica, variações, GLB/3D, checkout, SEO, CRO | lojas, PDP, checkout |
+| `untangle-codebase` | upstream | U (MIT; adaptação local: guarda de segurança) | Auditoria de acoplamento do código e plano de refatoração | só manual: `/untangle-codebase [área]`. Começa por auditoria e relatório; nada é alterado sem aprovação explícita do escopo; sem refatoração global por padrão |
 
 ## Vídeo (grupo `video`)
 | Skill | Versão | Fonte | Finalidade | Ativação |

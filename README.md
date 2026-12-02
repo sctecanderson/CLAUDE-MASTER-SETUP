@@ -1,6 +1,6 @@
 # CLAUDE-MASTER-SETUP
 
-Ambiente portátil do Claude Code para Windows (PowerShell 5.1+), com perfis **home** e **work**. Ele traz economia de tokens (RTK + regras), 17 skills de web, vídeo e marketing (+1 opcional desabilitada), o plugin Watch para análise de vídeo e templates de memória por projeto. O repositório não contém credenciais, históricos nem caminhos pessoais. Comandos do dia a dia: `QUICK-START.md`.
+Ambiente portátil do Claude Code para Windows (PowerShell 5.1+), com perfis **home** e **work**. Ele traz economia de tokens (RTK + regras), 19 skills de web, vídeo e marketing (+1 opcional desabilitada), o plugin Watch para análise de vídeo e templates de memória por projeto. O repositório não contém credenciais, históricos nem caminhos pessoais. Comandos do dia a dia: `QUICK-START.md`.
 
 ## 1. Instalar em outro computador
 1. Pré-requisito: **winget** (App Installer da Microsoft Store). Se não tiver Git, instale com `winget install --id Git.Git --scope user`.
@@ -37,7 +37,8 @@ O rollback é cirúrgico: cria um backup do estado atual e desfaz só o que o se
 
 ## 4. Skills (ativação automática)
 O Claude Code escolhe a skill pela descrição. Também dá para chamar com `/nome`. Lista completa em `SKILLS-INDEX.md`:
-- **Web:** `frontend-design`, `web-motion-design`, `ecommerce-premium`, `vercel-react-best-practices`, `web-design-guidelines`, `webapp-testing` (requer Playwright no venv do projeto), `canvas-design`.
+- **Núcleo manual:** `humanizer` (`/humanizer`; em texto comercial preserva ofertas, preços, CTAs, SEO e marca).
+- **Web:** `untangle-codebase` (só manual; audita e reporta antes de qualquer mudança), `frontend-design`, `web-motion-design`, `ecommerce-premium`, `vercel-react-best-practices`, `web-design-guidelines`, `webapp-testing` (requer Playwright no venv do projeto), `canvas-design`.
 - **Vídeo:** `video-marketing-studio` (+ `remotion-best-practices`, opcional).
 - **Marketing:** `product-marketing` (use primeiro), `copywriting`, `ad-creative`, `social`, `video`, `cro`, `seo-audit`.
 - Bibliotecas como GSAP, Three.js e Remotion são instaladas **só dentro do projeto**.

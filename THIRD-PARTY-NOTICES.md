@@ -1,6 +1,6 @@
 # Third-party notices
 
-Conteúdo de terceiros **versionado** neste repositório, sem modificações e conferido por hash (`manifest.json` → `treeSha256`):
+Conteúdo de terceiros **versionado** neste repositório, sem modificações (exceto as duas skills marcadas "com adaptação local", cujo bloco extra é delimitado e reversível) e conferido por hash (`manifest.json` → `treeSha256`):
 
 | Componente | Origem (commit) | Licença | Arquivos de licença / créditos |
 |---|---|---|---|
@@ -9,6 +9,8 @@ Conteúdo de terceiros **versionado** neste repositório, sem modificações e c
 | `vercel-react-best-practices` | vercel-labs/agent-skills (`5a37a63`) | MIT (declarada no frontmatter do `SKILL.md`; o repositório não tem LICENSE) | frontmatter `license: MIT` |
 | `copywriting`, `product-marketing`, `ad-creative`, `video`, `social`, `cro`, `seo-audit` | coreyhaines31/marketingskills (`2bf95ed`) | MIT | LICENSE do repositório de origem |
 | `caveman` (só o SKILL.md) | JuliusBrussee/caveman (`v5.0.0`) | Apache-2.0 / MIT. "Caveman" é marca de Julius Brussee | `claude/skills/caveman/NOTICE.md` |
+| `untangle-codebase` | caldoai/skills (`d5b68da`) | MIT | `claude/skills/untangle-codebase/LICENSE` e `NOTICE.md`. **Com adaptação local** (bloco de guarda delimitado; o resto é o original) |
+| `humanizer` (só SKILL.md e LICENSE) | blader/humanizer v4.0.0, via `humanizer-main.zip` fornecido | MIT © 2025 Siqi Chen | `claude/skills/humanizer/LICENSE` e `NOTICE.md`. **Com adaptação local** (`disable-model-invocation: true` e bloco de guarda delimitado; o corpo é o original) |
 | Plugin `watch` | bradautomates/claude-video (`03ceb42`, v0.3.2) | MIT © 2026 Bradley Bonanno | `claude/plugins/claude-video/LICENSE` |
 
 **Não versionados** (o instalador baixa do commit fixado e confere o hash):

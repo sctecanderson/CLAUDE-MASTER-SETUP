@@ -158,6 +158,18 @@
         "treeSha256": "93f9144eb06452233b1e0af7f92daa1a1f6437dcb474cf55095c92dff55fe7e6"
       },
       {
+        "name": "humanizer",
+        "group": "core",
+        "origin": "blader/humanizer (humanizer-main.zip supplied by owner)",
+        "version": "4.0.0",
+        "license": "MIT (Siqi Chen)",
+        "sourceZipSha256": "70e71afdb642038349194021303858a96120ca5bd877a70347feba8353042856",
+        "upstreamSkillSha256": "3013910ef5433dab12f0d2b86d9cf9e3421a253ef986518a68ef07aa29629bdc",
+        "upstreamLicenseSha256": "4ac4810254ab36d45419141aeb8e69bf50652cfafe5b2dab947d06d44e5cbf96",
+        "treeSha256": "e59bfa46154384c9a93748ddcddb74446e6463d1e51d658adf85406cc35078b3",
+        "localAdaptation": "disable-model-invocation: true (manual /humanizer) + delimited local guard preserving commercial content; see claude/skills/humanizer/NOTICE.md"
+      },
+      {
         "name": "frontend-design",
         "group": "web",
         "origin": "anthropics/skills",
@@ -203,6 +215,17 @@
         "name": "ecommerce-premium",
         "group": "web",
         "origin": "local"
+      },
+      {
+        "name": "untangle-codebase",
+        "group": "web",
+        "origin": "caldoai/skills",
+        "commit": "d5b68dace378219890d821adb3685538e2c69b04",
+        "license": "MIT",
+        "upstreamSkillSha256": "b4eb6b5130c38ca04532601e99d2d174cf4faa4df520b5b7ba609e8707e55761",
+        "upstreamLicenseSha256": "cbe11503c54a6eeecf65772e66fbbca7a37750bff9812c742b11dca47ceb539c",
+        "treeSha256": "cc5500635927ca1f2886229476afdeecab9e4ef15837203b5f9e6c13b6254ec0",
+        "localAdaptation": "disable-model-invocation: true kept; delimited local guard: audit and report first, no changes until explicit scope approval, no global refactor by default; see claude/skills/untangle-codebase/NOTICE.md"
       },
       {
         "name": "remotion-best-practices",

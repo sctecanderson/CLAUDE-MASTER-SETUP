@@ -1,6 +1,6 @@
 # CLAUDE-MASTER-SETUP
 
-Ambiente portátil do Claude Code para Windows (PowerShell 5.1+), com perfis **home** e **work**. Ele traz economia de tokens (RTK + regras), 19 skills de web, vídeo e marketing (+1 opcional desabilitada), o plugin Watch para análise de vídeo e templates de memória por projeto. O repositório não contém credenciais, históricos nem caminhos pessoais. Comandos do dia a dia: `QUICK-START.md`.
+Ambiente portátil do Claude Code para Windows (PowerShell 5.1+), com perfis **home** e **work**. Ele traz economia de tokens (RTK + regras), 26 skills no perfil `home` (22 no `work` + grupo opcional `strategy` com 4 skills, além de 1 opcional desabilitada), o plugin Watch para análise de vídeo, templates de memória por projeto e integração isolada para Google Antigravity (`antigravity/`). O repositório não contém credenciais, históricos nem caminhos pessoais. Comandos do dia a dia: `QUICK-START.md`.
 
 ## 1. Instalar em outro computador
 1. Pré-requisito: **winget** (App Installer da Microsoft Store). Se não tiver Git, instale com `winget install --id Git.Git --scope user`.
@@ -37,10 +37,11 @@ O rollback é cirúrgico: cria um backup do estado atual e desfaz só o que o se
 
 ## 4. Skills (ativação automática)
 O Claude Code escolhe a skill pela descrição. Também dá para chamar com `/nome`. Lista completa em `SKILLS-INDEX.md`:
-- **Núcleo manual:** `humanizer` (`/humanizer`; em texto comercial preserva ofertas, preços, CTAs, SEO e marca).
-- **Web:** `untangle-codebase` (só manual; audita e reporta antes de qualquer mudança), `frontend-design`, `web-motion-design`, `ecommerce-premium`, `vercel-react-best-practices`, `web-design-guidelines`, `webapp-testing` (requer Playwright no venv do projeto), `canvas-design`.
+- **Núcleo:** `token-discipline`, `napkin` (runbook `.claude/napkin.md`), além das manuais `caveman` (`/caveman`), `humanizer` (`/humanizer`; em texto comercial preserva ofertas, preços, CTAs, SEO e marca) e `ponytail` (`/ponytail`, opcional `MANUAL ONLY`).
+- **Web:** `untangle-codebase` (só manual; audita e reporta antes de qualquer mudança), `ponytail-review` (revisão de qualidade somente leitura), `frontend-design`, `web-motion-design`, `ecommerce-premium`, `vercel-react-best-practices`, `web-design-guidelines`, `webapp-testing` (requer Playwright no venv do projeto), `canvas-design`.
 - **Vídeo:** `video-marketing-studio` (+ `remotion-best-practices`, opcional).
 - **Marketing:** `product-marketing` (use primeiro), `copywriting`, `ad-creative`, `social`, `video`, `cro`, `seo-audit`.
+- **Estratégia (grupo opcional `strategy` — habilitado no `home`; no `work`, habilitar com `-IncludeOptional strategy`):** `founder-board`, `founder-cfo`, `founder-consumer` (padrão local `--n 20`), `founder-plan`.
 - Bibliotecas como GSAP, Three.js e Remotion são instaladas **só dentro do projeto**.
 - Remotion é pago para empresas com mais de 3 pessoas (ver `THIRD-PARTY-NOTICES.md`).
 
@@ -68,7 +69,7 @@ Detalhes, como verificar o modelo usado e as limitações: [MODEL-ROUTING.md](MO
 ```powershell
 powershell -ExecutionPolicy Bypass -File installer\new-project-memory.ps1 -Path C:\dev\meu-projeto -Name "Meu Projeto" -DryRun
 ```
-Cria `CLAUDE.md` e `docs\` (PROJECT-MAP, CHECKPOINT, DECISIONS, BRAND, ASSETS-INDEX) sem sobrescrever nada. A identidade visual de cada projeto fica só no **`docs\BRAND.md`** dele.
+Cria `CLAUDE.md` e `docs\` (PROJECT-MAP, CHECKPOINT, DECISIONS, BRAND, DESIGN, ASSETS-INDEX) sem sobrescrever nada. A identidade visual de cada projeto fica só no **`docs\BRAND.md`** dele (`docs\DESIGN.md` é subordinado a `BRAND.md`).
 
 ## Arquivos
 `manifest.json` (fonte da verdade: pacotes, versões mínimas, skills, hashes, licenças) · `profiles/` · `claude/` (CLAUDE.md, skills, agents, plugins) · `templates/project-memory/` · `installer/` · relatórios `*-REPORT.md` · `MODEL-ROUTING.md` · `SKILLS-INDEX.md` · `THIRD-PARTY-NOTICES.md`.

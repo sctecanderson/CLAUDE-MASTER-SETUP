@@ -1,6 +1,6 @@
 # Third-party notices
 
-Conteúdo de terceiros **versionado** neste repositório, sem modificações (exceto as duas skills marcadas "com adaptação local", cujo bloco extra é delimitado e reversível) e conferido por hash (`manifest.json` → `treeSha256`):
+Conteúdo de terceiros **versionado** neste repositório, sem modificações (exceto as skills marcadas "com adaptação local", cujo bloco extra é delimitado e reversível) e conferido por hash (`manifest.json` → `treeSha256`):
 
 | Componente | Origem (commit) | Licença | Arquivos de licença / créditos |
 |---|---|---|---|

@@ -13,9 +13,9 @@ description: >-
 
 <!-- BEGIN LOCAL GUARD (CLAUDE-MASTER-SETUP V2; not part of upstream) -->
 > **Regras locais de economia de tokens e escopo (grupo opcional `strategy` — prevalecem sobre o texto abaixo).**
-> 1. **Protecao contra estouro de tokens:** use `--quick` (20 personas) como **padrao local** em vez de 100 subagentes. So execute `--n 100` (ou dezenas de subagentes) apos informar o impacto de tokens e receber confirmacao explicita do usuario.
+> 1. **Protecao contra estouro de tokens:** use `--quick` (20 personas) como **padrao local** em vez de 100 subagentes. Ao chamar `panel.py init`, passe explicitamente `--n 20` (`panel.py` nao aceita a flag `--quick` e usa `100` se `--n` for omitido). So execute `--n 100` (ou dezenas de subagentes) apos informar o impacto de tokens e receber confirmacao explicita do usuario.
 > 2. **Sem sobreposicao com marketing:** `founder-marketing`, `founder-offer`, `founder-pricing` e `founder-competitors` nao estao instalados; integre os insights do painel com `product-marketing`, `copywriting`, `ad-creative` e `cro`.
-> 3. **Isolamento de projeto:** salve artefatos apenas em `founder/` do projeto atual; `panel.py` usa apenas biblioteca padrao Python (zero dependencias externas).
+> 3. **Isolamento de projeto e Python local:** salve artefatos apenas em `founder/` do projeto atual; `panel.py` usa apenas biblioteca padrao Python (zero dependencias externas). No Windows, usar `python` em vez de `python3` se necessario.
 <!-- END LOCAL GUARD -->
 
 <!-- BEGIN ANTIGRAVITY ADAPTATION (CLAUDE-MASTER-SETUP V2) -->

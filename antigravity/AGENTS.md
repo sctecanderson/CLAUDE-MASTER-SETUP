@@ -1,7 +1,7 @@
 <!-- ANTIGRAVITY-INTEGRATION:BEGIN claude-master-setup phase-01 v1 -->
 # Regras Operacionais — Claude Master + Google Antigravity
 
-> Origem: adaptado de `claude/CLAUDE.md` (`CLAUDE-MASTER-SETUP` v1.1.0) para o padrão independente do Google Antigravity, preservando integralmente todas as diretrizes de segurança, economia de contexto, isolamento de marca e qualidade de código.
+> Origem: adaptado de `claude/CLAUDE.md` (`CLAUDE-MASTER-SETUP` v2.0.0) para o padrão independente do Google Antigravity, preservando integralmente todas as diretrizes de segurança, economia de contexto, isolamento de marca e qualidade de código.
 
 ## Economia de contexto e tokens — modo padrão BALANCED
 - Sem varredura global: nunca listar ou buscar recursivamente fora do projeto atual nem em outros drives.
@@ -35,5 +35,5 @@
 - Backup antes de alterar configurações. Auditar scripts de terceiros antes de executar.
 - Nunca gravar credenciais, tokens ou caminhos pessoais fixos em arquivos versionados.
 - Não instalar plugins completos, hooks, servidores MCP ou dependências globais sem autorização explícita do usuário.
-- Respeitar integralmente os blocos `BEGIN/END LOCAL GUARD` em `humanizer` (preservação comercial) e `untangle-codebase` (auditoria primeiro, zero edições sem aprovação explícita de escopo, sem refatoração global por padrão).
+- Respeitar integralmente os blocos `BEGIN/END LOCAL GUARD` em `humanizer` (preservação comercial), `untangle-codebase` (auditoria primeiro, zero edições sem aprovação explícita de escopo, sem refatoração global por padrão), `napkin` (segurança em auditorias read-only, sem segredos, fronteira com a memória do projeto), `ponytail` (`MANUAL ONLY`, sem cortar segurança/validação/acessibilidade) e grupo `strategy` (`founder-board`, `founder-cfo`, `founder-consumer` com padrão `--n 20` contra estouro de tokens e `founder-plan`, isolados em `founder/` e sem sobreposição com marketing).
 <!-- ANTIGRAVITY-INTEGRATION:END claude-master-setup -->

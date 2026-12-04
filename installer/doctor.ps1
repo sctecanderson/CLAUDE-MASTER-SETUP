@@ -48,11 +48,15 @@ $count = ([regex]::Matches($mdText, [regex]::Escape($m.claude.claudeMd.begin))).
 Test-Check 'CLAUDE.md managed block (1x)' ($count -eq 1) "$((Get-Item $md -ErrorAction SilentlyContinue).Length) bytes"
 if ($p.rtk) { Test-Check 'CLAUDE.md @RTK.md (1x)' (([regex]::Matches($mdText, '(?m)^@RTK\.md')).Count -eq 1) '' }
 
+$optGroups = @($p.optionalSkillGroups)
 $names = @()
 foreach ($s in $m.claude.skills) {
-  if ($p.skillGroups -notcontains $s.group) { continue }
+  $inGroup = $p.skillGroups -contains $s.group
+  $inOptGroup = $optGroups -contains $s.group
+  if (-not $inGroup -and -not $inOptGroup) { continue }
   $f = Join-Path $script:ClaudeHome "skills\$($s.name)\SKILL.md"
   if ($s.optional -and -not (Test-Path $f)) { Test-Check "optional $($s.name)" $true 'disabled (needs authorization)'; continue }
+  if ($inOptGroup -and -not (Test-Path $f)) { Test-Check "optional $($s.name)" $true "disabled (optional group $($s.group))"; continue }
   $ok = Test-Path $f; $detail = $s.group
   if ($ok) {
     $fm = (Get-Content -Encoding UTF8 -TotalCount 3 $f) -join "`n"

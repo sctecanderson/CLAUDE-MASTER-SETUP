@@ -8,7 +8,7 @@
   "configFiles": {
     "agentsMd": {
       "path": "antigravity/AGENTS.md",
-      "sha256": "d8510dd78469ac68b5fb9909c806aa3078637380a72b44a8983ed481eb78e9c3"
+      "sha256": "c96d4d30f12717f619bb03bec3b991edba7bae0baa97878c137121c38aa3be72"
     },
     "workspaceRuleInclude": {
       "path": ".agents/rules/claude-master.md",
@@ -219,15 +219,15 @@
       "license": "MIT (Jake Schincariol)",
       "sourcePath": "claude/skills/founder-consumer",
       "targetPath": "antigravity/skills/founder-consumer",
-      "manifestExpectedTreeSha256": "2514195158c148d296b2e2780773091b54d7f9bade3dd01ed3851da599cb7f49",
-      "sourceTreeSha256": "2514195158c148d296b2e2780773091b54d7f9bade3dd01ed3851da599cb7f49",
-      "targetTreeSha256": "a0f8122dffbef9cbcb4f46797ec19bce72fa46c9fbfba34d241d0330719136ac",
-      "sourceSkillMdSha256": "8ffebe4ee7d8e928b3f2e9fa85a2782a8a262ac0b9db5c1488745a474599f3ec",
-      "targetSkillMdSha256": "a0b66256b97817919a6c31a07f9e18fa6fded1fa636bedc07e3b3fc136cee2ee",
+      "manifestExpectedTreeSha256": "7cdaaa37ebe08523506becaa02ceaed4b7edc658c9be52f4c7b5574683bde32a",
+      "sourceTreeSha256": "7cdaaa37ebe08523506becaa02ceaed4b7edc658c9be52f4c7b5574683bde32a",
+      "targetTreeSha256": "3d1e935012e2213df32f174028ba80c5317504fdc4c3dafea27c276023a17d22",
+      "sourceSkillMdSha256": "70b0b6ed6c02d36dd47992e1ba132cef90f804bfa7f01cf291aa5b434c1cbdcc",
+      "targetSkillMdSha256": "ef041bee2b979be102b5978ba69b3da4fa92c7bde5ff4d1f2cd7a1b10cd249dd",
       "fileCount": 6,
       "identicalToSource": false,
       "preservedGuards": [
-        "LOCAL GUARD (--quick default 20 personas to prevent token spikes, no marketing overlap, stdlib Python panel.py)",
+        "LOCAL GUARD (--n 20 / --quick default to prevent token spikes, Windows python fallback, no marketing overlap, stdlib Python panel.py)",
         "MIT LICENSE & examples preserved"
       ],
       "adaptations": [
@@ -245,11 +245,11 @@
       "license": "MIT (Jake Schincariol)",
       "sourcePath": "claude/skills/founder-plan",
       "targetPath": "antigravity/skills/founder-plan",
-      "manifestExpectedTreeSha256": "7a7febcc0c847518538ad38d11454a63821538e91cead6fcfbe9e0d3160250cc",
-      "sourceTreeSha256": "7a7febcc0c847518538ad38d11454a63821538e91cead6fcfbe9e0d3160250cc",
-      "targetTreeSha256": "e33e9f58be8d89b4216aea2c4727746f3da71b0b1e74309d9b236aa343e3c7c7",
-      "sourceSkillMdSha256": "c8fe57adf5c2fb3fa3e0cdc3cc98c3343df3c8a141175adba0cd035b6aad507f",
-      "targetSkillMdSha256": "3c567575ca27b173cbb421e414115a5d2d9d63161d6f19dc4fc24ffd58eda80a",
+      "manifestExpectedTreeSha256": "a73506f39e7154847784f65a3294adb1a179e29b02c60cdab903a8283c03f991",
+      "sourceTreeSha256": "a73506f39e7154847784f65a3294adb1a179e29b02c60cdab903a8283c03f991",
+      "targetTreeSha256": "934aa3fd30d0d42fe0dfeb87478e38c9c6af1b9864b4eef10897aa28dd5f612b",
+      "sourceSkillMdSha256": "1b5a04b4f0366a5809967b22515245875f8f52948bacb475b510f6e542d41ec2",
+      "targetSkillMdSha256": "1173853c82ce9dfffa3c0fb21b64faa3ff349731350c241db344dcf8f4cfcf32",
       "fileCount": 4,
       "identicalToSource": false,
       "preservedGuards": [

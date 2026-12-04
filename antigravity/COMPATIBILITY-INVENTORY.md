@@ -62,10 +62,10 @@
 
 | Arquivo | Finalidade | SHA-256 (LF) |
 |---|---|---|
-| `antigravity/AGENTS.md` | Regras operacionais independentes (segurança, economia, modos, marca, integridade) | `f20ab18b739c8b5387c522b6002ab0bf8e4aa96cfe00b01d93050972a9c12cdf` |
+| `antigravity/AGENTS.md` | Regras operacionais independentes (segurança, economia, modos, marca, integridade) | `c96d4d30f12717f619bb03bec3b991edba7bae0baa97878c137121c38aa3be72` |
 | `.agents/skills.json` | Registro local do workspace para descoberta nativa de `antigravity/skills` | `100466e532f1bbe840abbe05cb56f82c00dc481cd4ed38d4000872d12de6edf3` |
 | `antigravity/skills.json` | Manifesto declarativo reutilizável (via `inherits` em projetos futuros) | `100466e532f1bbe840abbe05cb56f82c00dc481cd4ed38d4000872d12de6edf3` |
-| `antigravity/skills-registry.json` | Registro estruturado de origem, versão, licenças e hashes das 18 skills | *(ver relatório de validação)* |
+| `antigravity/skills-registry.json` | Registro estruturado de origem, versão, licenças e hashes das 25 skills (V2) | *(fonte de verdade de hashes)* |
 | `antigravity/COMPATIBILITY-INVENTORY.md` | Este inventário e matriz de compatibilidade | *(este documento)* |
 
 ---
@@ -99,20 +99,12 @@
 - **Template neutro adicionado:** `templates/project-memory/DESIGN.md` (9 seções inspiradas no formato Google Stitch / `VoltAgent/awesome-design-md`, 100% neutro e subordinado a `docs/BRAND.md`).
 - **Exclusões preservadas:** `claude-mem` (AGPL-3.0, Bun/daemon/7 hooks) não instalado; `graphify` e `agent-desktop` adiados (Onda 3); zero hooks extras adicionados.
 
-
-- **Isolamento total:** toda a integração da Fase 1 vive exclusivamente em `antigravity/` e `.agents/skills.json`.
-- **Rollback instantâneo:** remover `antigravity/` e `.agents/skills.json` restaura o repositório ao estado exato do commit `d08dfd9` sem afetar nada no Claude Master.
-- **Próximas fases (somente mediante nova aprovação explícita):**
-  - Eventual promoção para escopo global (`~/.gemini/config/plugins/claude-master-antigravity/`).
-  - Eventual extração controlada da skill `watch` isolada (sem plugin/hooks, com guarda `watch.defaults`).
-  - Eventual download verificado de `web-design-guidelines` ou importação apenas-Markdown de `ponytail` / `ponytail-review`.
-
 ## 7. Evolução V2 — Onda 2 (Founder Skill — grupo opcional `strategy` — 2026-12-04)
 
 - **Adicionadas (4 skills curadas — total 25 skills em `antigravity/skills/`):**
   - `founder-board` (`Jakeschincariol/founder-skill@fd9385b`, MIT): board de 3 lentes (Offers, Monopoly, Product) + `lenses.md` + `LOCAL GUARD` de isolamento em `founder/`. `treeSha256`: `35c94225c7af83288a79975093cb4614db33ca7308b9f2b9e4174089765ed9ac`.
   - `founder-cfo` (`Jakeschincariol/founder-skill@fd9385b`, MIT): unit economics + `unit_economics.py` (Python stdlib) + `example.json` + `LOCAL GUARD`. `treeSha256`: `6a6d1174e004c76aa1bf18bbb00a82d26856f90f3be4d21db88bce1c74f56b94`.
-  - `founder-consumer` (`Jakeschincariol/founder-skill@fd9385b`, MIT): painel de compradores + `panel.py` (Python stdlib) + exemplos + `LOCAL GUARD` impondo `--quick` (20 personas) como padrão local para evitar estouro de tokens antes de `--n 100`. `treeSha256`: `a0f8122dffbef9cbcb4f46797ec19bce72fa46c9fbfba34d241d0330719136ac`.
-  - `founder-plan` (`Jakeschincariol/founder-skill@fd9385b`, MIT): compilador de plano de negócio + `compile.py` (Python stdlib) + `LOCAL GUARD` integrando com `docs/BRAND.md` e `.agents/product-marketing.md`. `treeSha256`: `e33e9f58be8d89b4216aea2c4727746f3da71b0b1e74309d9b236aa343e3c7c7`.
+  - `founder-consumer` (`Jakeschincariol/founder-skill@fd9385b`, MIT): painel de compradores + `panel.py` (Python stdlib) + exemplos + `LOCAL GUARD` impondo `--n 20` (`--quick`) como padrão local para evitar estouro de tokens antes de `--n 100` e orientação `python` no Windows. `treeSha256`: `3d1e935012e2213df32f174028ba80c5317504fdc4c3dafea27c276023a17d22`.
+  - `founder-plan` (`Jakeschincariol/founder-skill@fd9385b`, MIT): compilador de plano de negócio + `compile.py` (Python stdlib) + `LOCAL GUARD` integrando com `docs/BRAND.md` e `.agents/product-marketing.md` e orientação `python` no Windows. `treeSha256`: `934aa3fd30d0d42fe0dfeb87478e38c9c6af1b9864b4eef10897aa28dd5f612b`.
 - **Omitidas de propósito (evitar sobreposição com `marketingskills` e `BRAND.md`):** `founder-marketing`, `founder-brand`, `founder-offer`, `founder-pricing`, `founder-competitors`, `founder-launch`, `founder-ops`.
-- **Perfis:** grupo `strategy` habilitado no perfil `home` e mantido opcional/desabilitado por padrão no perfil `work`.
+- **Perfis:** grupo `strategy` habilitado no perfil `home` e mantido opcional/desabilitado por padrão no perfil `work` (habilitável via `installer\install.ps1 -Profile work -IncludeOptional strategy`).

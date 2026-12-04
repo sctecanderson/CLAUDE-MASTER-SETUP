@@ -13,7 +13,7 @@ param(
   [switch]$SkipPackages,
   [switch]$PlanAll,   # DryRun only: plan as if no package were installed (to review a fresh machine)
   [switch]$Force,     # replace skill folders / subagents / plugin config not created by this setup; replace a personal default model
-  [string[]]$IncludeOptional = @()   # optional skills explicitly authorized for this run (e.g. remotion-best-practices)
+  [string[]]$IncludeOptional = @()   # optional skills or optionalSkillGroups explicitly authorized for this run (e.g. remotion-best-practices, strategy)
 )
 . (Join-Path $PSScriptRoot 'lib\common.ps1')
 $m = Import-Manifest
@@ -88,8 +88,15 @@ if (-not $DryRun) {
 }
 
 $optSel     = @($p.optionalSkills) + @($IncludeOptional)
-$skillList  = @($m.claude.skills | Where-Object { ($p.skillGroups -contains $_.group) -and (-not $_.optional -or ($optSel -contains $_.name)) })
-$optOff     = @($m.claude.skills | Where-Object { $_.optional -and ($optSel -notcontains $_.name) })
+$optGroups  = @($p.optionalSkillGroups)
+$skillList  = @($m.claude.skills | Where-Object {
+  (($p.skillGroups -contains $_.group) -and (-not $_.optional -or ($optSel -contains $_.name))) -or
+  (($optGroups -contains $_.group) -and (($optSel -contains $_.group) -or ($optSel -contains $_.name)))
+})
+$optOff     = @($m.claude.skills | Where-Object {
+  ($_.optional -and ($optSel -notcontains $_.name)) -or
+  (($optGroups -contains $_.group) -and ($optSel -notcontains $_.group) -and ($optSel -notcontains $_.name))
+})
 $pluginList = @($m.claude.plugins | Where-Object { $p.plugins -contains $_.name })
 
 if ($DryRun) {
@@ -116,7 +123,11 @@ if ($DryRun) {
     Write-Host ("  {0,-28} {1,-10} {2}" -f $a.name, $a.model, $state)
   }
   Write-Step "DryRun: default model '$($m.claude.settingsModel)' only if settings.json has no personal model"
-  foreach ($o in $optOff) { Write-Host ("  {0,-28} {1,-10} disabled (optional; needs authorization: -IncludeOptional {0})" -f $o.name, $o.group) }
+  foreach ($o in $optOff) {
+    $flag = $o.name; $why = 'optional; needs authorization'
+    if ($optGroups -contains $o.group) { $flag = $o.group; $why = "optional group $($o.group)" }
+    Write-Host ("  {0,-28} {1,-10} disabled ({2}: -IncludeOptional {3})" -f $o.name, $o.group, $why, $flag)
+  }
   foreach ($pl in $pluginList) {
     Write-Step "DryRun: plugin $($pl.id) $($pl.version) from local marketplace $($pl.marketplacePath); config -> %USERPROFILE%\$($pl.config.target) (kept if personal)"
   }

@@ -373,8 +373,8 @@
         "license": "MIT",
         "upstreamSkillSha256": "2f13355139a47ba1079dd7b4a16f719a4dbbf684813bb8193e33bdf85b75e1d0",
         "upstreamLicenseSha256": "857c8d5276809c8196b3cd7cb3300324768bfc562b2b6281b06d6865058e186c",
-        "treeSha256": "2514195158c148d296b2e2780773091b54d7f9bade3dd01ed3851da599cb7f49",
-        "localAdaptation": "Delimited local guard defaulting to --quick (20 personas) to prevent token spikes before --n 100 and avoiding overlap with marketingskills; see claude/skills/founder-consumer/NOTICE.md"
+        "treeSha256": "7cdaaa37ebe08523506becaa02ceaed4b7edc658c9be52f4c7b5574683bde32a",
+        "localAdaptation": "Delimited local guard defaulting to --n 20 (--quick) to prevent token spikes before --n 100, Windows python fallback, and avoiding overlap with marketingskills; see claude/skills/founder-consumer/NOTICE.md"
       },
       {
         "name": "founder-plan",
@@ -385,7 +385,7 @@
         "license": "MIT",
         "upstreamSkillSha256": "a1f31d0b0d3186f3628416639d9d3d7e4ba95b39fd956d667eaf7a3d5336abab",
         "upstreamLicenseSha256": "857c8d5276809c8196b3cd7cb3300324768bfc562b2b6281b06d6865058e186c",
-        "treeSha256": "7a7febcc0c847518538ad38d11454a63821538e91cead6fcfbe9e0d3160250cc",
+        "treeSha256": "a73506f39e7154847784f65a3294adb1a179e29b02c60cdab903a8283c03f991",
         "localAdaptation": "Delimited local guard for curated 4-skill strategy group complementing docs/BRAND.md and .agents/product-marketing.md; see claude/skills/founder-plan/NOTICE.md"
       }
     ],

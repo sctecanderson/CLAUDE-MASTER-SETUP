@@ -16,7 +16,7 @@ argument-hint: "[--min-buy-rate 0.25]"
 > **Regras locais (grupo opcional `strategy` — prevalecem sobre o texto abaixo).**
 > 1. **Selecao curada:** este setup inclui apenas `founder-board`, `founder-cfo`, `founder-consumer` e `founder-plan`. Compile os arquivos presentes em `founder/` e complemente marca/marketing a partir de `docs/BRAND.md` e `.agents/product-marketing.md` quando existirem, sem exigir skills nao instaladas.
 > 2. **Isolamento e privacidade:** mantenha saidas em `founder/` do projeto atual; nunca exponha numeros confidenciais em repositorios publicos.
-> 3. **Python stdlib local:** `compile.py` usa apenas biblioteca padrao Python (zero dependencias extras).
+> 3. **Python stdlib local:** `compile.py` usa apenas biblioteca padrao Python (zero dependencias extras). No Windows, usar `python` em vez de `python3` se necessario.
 <!-- END LOCAL GUARD -->
 
 # founder-plan

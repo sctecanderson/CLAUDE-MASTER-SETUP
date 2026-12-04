@@ -2,7 +2,7 @@
 
 Todas as skills ficam em `%USERPROFILE%\.claude\skills\<nome>` e são ativadas pela **descoberta nativa** do Claude Code. O modelo lê só o `description` de cada uma e carrega o corpo quando a tarefa combina; também dá para chamar com `/<nome>`. Não há roteador nem agente extra. Instalação e verificação: `installer\install.ps1` / `installer\doctor.ps1` (hash da pasta inteira conferido para tudo de terceiros).
 
-Legenda de origem: **A** = anthropics/skills@`e4bb5d9` (Apache-2.0) · **V** = vercel-labs/agent-skills@`5a37a63` · **R** = remotion-dev/skills@`a3f4098` · **M** = coreyhaines31/marketingskills@`2bf95ed` (MIT) · **C** = JuliusBrussee/caveman@v5.0.0 · **L** = própria (local) · **H** = blader/humanizer v4.0.0 (MIT, zip fornecido) · **U** = caldoai/skills@`d5b68da` (MIT).
+Legenda de origem: **A** = anthropics/skills@`e4bb5d9` (Apache-2.0) · **V** = vercel-labs/agent-skills@`5a37a63` · **R** = remotion-dev/skills@`a3f4098` · **M** = coreyhaines31/marketingskills@`2bf95ed` (MIT) · **C** = JuliusBrussee/caveman@v5.0.0 · **L** = própria (local) · **H** = blader/humanizer v4.0.0 (MIT, zip fornecido) · **U** = caldoai/skills@`d5b68da` (MIT) · **N** = blader/napkin@`27fa60a` v6.0.0 (MIT) · **P** = DietrichGebert/ponytail@`ebd8654` (MIT).
 
 ## Núcleo (grupo `core`)
 | Skill | Versão | Fonte | Finalidade | Ativação |
@@ -10,6 +10,8 @@ Legenda de origem: **A** = anthropics/skills@`e4bb5d9` (Apache-2.0) · **V** = v
 | `token-discipline` | 1 | L | Modos ECO / BALANCED (padrão) / QUALITY | `/token-discipline eco\|balanced\|quality\|status`, "modo eco" |
 | `caveman` | 5.0.0 | C | Respostas curtas (nível moderado) | só manual: `/caveman`; "stop caveman" desliga |
 | `humanizer` | 4.0.0 | H (MIT; adaptação local: manual + guarda de texto comercial) | Remove marcas de texto "de IA" sem mudar o conteúdo | só manual: `/humanizer`. Em texto comercial preserva argumentos de venda, CTAs, ofertas, preços, dados técnicos, SEO e marca |
+| `napkin` | 6.0.0 | N (MIT; só `SKILL.md`, sem hooks + guarda de segurança/fronteira) | Runbook vivo por repositório (`.claude/napkin.md`) para gotchas recorrentes, correções e diretivas operacionais (máx. 10 itens/categoria) | automática por projeto (nunca grava segredos nem cria arquivo em auditorias read-only) |
+| `ponytail` | upstream | P (MIT; só `SKILL.md`, sem plugin/hooks/statusline + `MANUAL ONLY`) | Modo "lazy senior dev" (menor mudança completa, YAGNI, stdlib primeiro, sem cortar segurança/validação/testes) | só manual (opcional): `/ponytail [lite\|full\|ultra\|off]`; "stop ponytail" desliga |
 
 ## Web e design (grupo `web`)
 | Skill | Versão | Fonte | Finalidade | Ativação |
@@ -22,6 +24,7 @@ Legenda de origem: **A** = anthropics/skills@`e4bb5d9` (Apache-2.0) · **V** = v
 | `web-motion-design` | 1 | L | GSAP/ScrollTrigger, Motion, CSS/View Transitions, Three.js/R3F, parallax, reduced-motion | criar ou revisar animação web |
 | `ecommerce-premium` | 1 | L | Catálogo, hover, galeria, ficha técnica, variações, GLB/3D, checkout, SEO, CRO | lojas, PDP, checkout |
 | `untangle-codebase` | upstream | U (MIT; adaptação local: guarda de segurança) | Auditoria de acoplamento do código e plano de refatoração | só manual: `/untangle-codebase [área]`. Começa por auditoria e relatório; nada é alterado sem aprovação explícita do escopo; sem refatoração global por padrão |
+| `ponytail-review` | upstream | P (MIT; só `SKILL.md`, somente leitura) | Revisão de qualidade e simplicidade de diffs/commits/PRs (bug, risco, escala, teste ausente, performance, lean/YAGNI); não altera código | "revise esse diff", "code review", `/ponytail-review` |
 
 ## Vídeo (grupo `video`)
 | Skill | Versão | Fonte | Finalidade | Ativação |
@@ -54,7 +57,7 @@ Legenda de origem: **A** = anthropics/skills@`e4bb5d9` (Apache-2.0) · **V** = v
 `gsap`, `motion`, `three`, `@react-three/fiber`, `@react-three/drei`, `@google/model-viewer`, `remotion` + `@remotion/cli` (validado 4.0.547 no Node 26.13.1), `playwright` (Python, venv). FFmpeg é global (winget, escopo de usuário).
 
 ## Memória de projeto
-Templates em `templates/project-memory/` (CLAUDE.md, PROJECT-MAP, CHECKPOINT, DECISIONS, BRAND, ASSETS-INDEX). Para aplicar num projeto, nunca sobrescreve nada: `installer\new-project-memory.ps1 -Path <projeto> [-DryRun]`.
+Templates em `templates/project-memory/` (`CLAUDE.md`, `PROJECT-MAP.md`, `CHECKPOINT.md`, `DECISIONS.md`, `BRAND.md`, `DESIGN.md` neutro subordinado a `BRAND.md`, `ASSETS-INDEX.md`). Runbook vivo complementar: `.claude/napkin.md` (skill `napkin`). Para aplicar num projeto, nunca sobrescreve nada: `installer\new-project-memory.ps1 -Path <projeto> [-DryRun]`.
 
 ## Plugins (grupo `video`, perfis home e work)
 | Plugin | Versão | Fonte | Finalidade | Ativação |

@@ -87,6 +87,19 @@
 
 ## 5. Governança e Reversibilidade
 
+- **Isolamento total:** toda a integração vive em `antigravity/` e `.agents/`.
+- **Rollback:** backups automáticos em `%USERPROFILE%\.claude-backups\` e commits incrementais separados por onda.
+
+## 6. Evolução V2 — Onda 1 (Núcleo V2 — 2026-12-04)
+
+- **Adicionadas (3 skills — total 21 skills em `antigravity/skills/`):**
+  - `napkin` (`blader/napkin@27fa60a`, v6.0.0, MIT): somente `SKILL.md` + `LICENSE` + `NOTICE.md` (sem hooks adicionais), com `LOCAL GUARD` de segurança/privacidade/fronteira de memória e bloco `ANTIGRAVITY ADAPTATION` (`.claude/napkin.md` / `.agents/napkin.md`). `treeSha256`: `3e3058970419f28fd755746901508b127eca61bf982a0fecda79037a16c4bbf5`.
+  - `ponytail-review` (`DietrichGebert/ponytail@ebd8654`, MIT): importada diretamente (idêntica a `claude/skills/ponytail-review/`), revisão de qualidade e simplicidade somente leitura, sem plugin/hooks/statusline. `treeSha256`: `f58d103da47d372848d9a0b7dabc59304ed683a3b4a4e6983f58c53917f0836a`.
+  - `ponytail` (`DietrichGebert/ponytail@ebd8654`, MIT): skill opcional **`MANUAL ONLY`**, sem plugin/hooks Node.js/statusline, preservando `LOCAL GUARD`, `LICENSE` e corpo upstream. `treeSha256`: `ba5c7c76c11290371050f9ac3e6fbdbf5c9f35bd598706cadd3d758d3e26ecb8`.
+- **Template neutro adicionado:** `templates/project-memory/DESIGN.md` (9 seções inspiradas no formato Google Stitch / `VoltAgent/awesome-design-md`, 100% neutro e subordinado a `docs/BRAND.md`).
+- **Exclusões preservadas:** `claude-mem` (AGPL-3.0, Bun/daemon/7 hooks) não instalado; `graphify` e `agent-desktop` adiados (Onda 3); zero hooks extras adicionados.
+
+
 - **Isolamento total:** toda a integração da Fase 1 vive exclusivamente em `antigravity/` e `.agents/skills.json`.
 - **Rollback instantâneo:** remover `antigravity/` e `.agents/skills.json` restaura o repositório ao estado exato do commit `d08dfd9` sem afetar nada no Claude Master.
 - **Próximas fases (somente mediante nova aprovação explícita):**

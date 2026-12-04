@@ -29,8 +29,8 @@
 - Delegar só quando o ganho for claro: tarefa trivial fica na sessão atual, nunca vai ao Opus. Um subagente por vez, salvo trabalho realmente paralelo. Nada de troca de modelo simulada por prompt.
 
 ## Projetos e marcas
-- Identidade visual, tom e dados de cliente vêm só do `docs/BRAND.md` do projeto atual. Nunca levar marca, textos ou dados de um projeto/cliente para outro. Sem `BRAND.md`: perguntar ou usar placeholders neutros.
-- Memória do projeto (`docs/PROJECT-MAP.md`, `CHECKPOINT.md`, `DECISIONS.md`, `ASSETS-INDEX.md`): ler sob demanda, nunca tudo de uma vez.
+- Identidade visual, tom e dados de cliente vêm só do `docs/BRAND.md` do projeto atual (`docs/DESIGN.md` apenas detalha tokens de UI subordinados ao `BRAND.md`). Nunca levar marca, textos ou dados de um projeto/cliente para outro. Sem `BRAND.md`: perguntar ou usar placeholders neutros.
+- Memória do projeto (`docs/PROJECT-MAP.md`, `CHECKPOINT.md`, `DECISIONS.md`, `DESIGN.md`, `ASSETS-INDEX.md`, `.claude/napkin.md`): ler sob demanda, nunca tudo de uma vez.
 - Dependências de web/vídeo (GSAP, Three.js, Remotion etc.) só dentro do projeto, nunca globais.
 - Plugin Watch: só quando a tarefa envolver analisar vídeo (referências visuais, anúncios, animações, motion). Padrão `--max-frames 30 --resolution 512`; mais resolução só para ler texto. Engine local; nada de Gemini/OpenAI/Groq, cookies de navegador ou upload de vídeo privado sem autorização.
 

@@ -1,15 +1,18 @@
 {
-  "schemaVersion": "1.0.0",
-  "integration": "CLAUDE-MASTER-SETUP + Google Antigravity",
-  "phase": "phase-01-workspace-local",
-  "generatedAt": "2026-12-03",
-  "sourceCommit": "d08dfd9",
+  "schemaVersion": "2.0.0",
+  "integration": "CLAUDE-MASTER-SETUP V2 + Google Antigravity",
+  "phase": "v2-wave-01-core",
+  "generatedAt": "2026-12-04",
   "scope": "workspace-local-only",
   "hashAlgorithm": "sha256 (vendor.mjs tree-hash compatible, LF-normalized text)",
   "configFiles": {
     "agentsMd": {
       "path": "antigravity/AGENTS.md",
-      "sha256": "f20ab18b739c8b5387c522b6002ab0bf8e4aa96cfe00b01d93050972a9c12cdf"
+      "sha256": "d8510dd78469ac68b5fb9909c806aa3078637380a72b44a8983ed481eb78e9c3"
+    },
+    "workspaceRuleInclude": {
+      "path": ".agents/rules/claude-master.md",
+      "sha256": "e58de8ee3be3e07b149e39938cb1d249316c15e5bcd538e7dbd9314437470234"
     },
     "workspaceSkillsJson": {
       "path": ".agents/skills.json",
@@ -21,28 +24,28 @@
     }
   },
   "summary": {
-    "totalSkillsImported": 18,
-    "importedDirect": 12,
-    "adapted": 6,
-    "excludedInPhase1": 6
+    "totalSkillsImported": 21,
+    "importedDirect": 13,
+    "adapted": 8,
+    "manualOnly": 4
   },
   "skills": [
     {
-      "name": "frontend-design",
-      "group": "web",
+      "name": "ad-creative",
+      "group": "marketing",
       "status": "imported-direct",
       "activation": "auto",
-      "origin": "anthropics/skills",
-      "version": "upstream (anthropics/skills@e4bb5d9)",
-      "license": "Apache-2.0",
-      "sourcePath": "claude/skills/frontend-design",
-      "targetPath": "antigravity/skills/frontend-design",
-      "manifestExpectedTreeSha256": "19de668f2da4a0cd78cce1a5e7e10094ac01d0feb80bcc7190fee085ce49df32",
-      "sourceTreeSha256": "19de668f2da4a0cd78cce1a5e7e10094ac01d0feb80bcc7190fee085ce49df32",
-      "targetTreeSha256": "19de668f2da4a0cd78cce1a5e7e10094ac01d0feb80bcc7190fee085ce49df32",
-      "sourceSkillMdSha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
-      "targetSkillMdSha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
-      "fileCount": 2,
+      "origin": "coreyhaines31/marketingskills",
+      "version": "2.13.5",
+      "license": "MIT",
+      "sourcePath": "claude/skills/ad-creative",
+      "targetPath": "antigravity/skills/ad-creative",
+      "manifestExpectedTreeSha256": "a0da8dbc33eb42dea16d3c7b5c6dc1a998139561ee051ca898b1b9c79c8d4bf7",
+      "sourceTreeSha256": "a0da8dbc33eb42dea16d3c7b5c6dc1a998139561ee051ca898b1b9c79c8d4bf7",
+      "targetTreeSha256": "a0da8dbc33eb42dea16d3c7b5c6dc1a998139561ee051ca898b1b9c79c8d4bf7",
+      "sourceSkillMdSha256": "3bbdaafe85e7be03eb8501919eafbc804dbf6052c1597d3afff7756c1d72667f",
+      "targetSkillMdSha256": "3bbdaafe85e7be03eb8501919eafbc804dbf6052c1597d3afff7756c1d72667f",
+      "fileCount": 14,
       "identicalToSource": true,
       "preservedGuards": [],
       "adaptations": []
@@ -68,84 +71,31 @@
       "adaptations": []
     },
     {
-      "name": "vercel-react-best-practices",
-      "group": "web",
-      "status": "imported-direct",
-      "activation": "auto",
-      "origin": "vercel-labs/agent-skills",
-      "version": "1.0.0",
-      "license": "MIT",
-      "sourcePath": "claude/skills/vercel-react-best-practices",
-      "targetPath": "antigravity/skills/vercel-react-best-practices",
-      "manifestExpectedTreeSha256": "06c92a29e848b85ceb9b0367d4384f67c51c20b0013dd29679a3d5163e8a34b7",
-      "sourceTreeSha256": "06c92a29e848b85ceb9b0367d4384f67c51c20b0013dd29679a3d5163e8a34b7",
-      "targetTreeSha256": "06c92a29e848b85ceb9b0367d4384f67c51c20b0013dd29679a3d5163e8a34b7",
-      "sourceSkillMdSha256": "71ed7794962fa6e803ee83030517b5b93a9f70fbfeb431ec4535c5480a8d8355",
-      "targetSkillMdSha256": "71ed7794962fa6e803ee83030517b5b93a9f70fbfeb431ec4535c5480a8d8355",
-      "fileCount": 76,
-      "identicalToSource": true,
-      "preservedGuards": [],
-      "adaptations": []
-    },
-    {
-      "name": "ecommerce-premium",
-      "group": "web",
-      "status": "imported-direct",
-      "activation": "auto",
-      "origin": "local",
-      "version": "1",
-      "license": "local",
-      "sourcePath": "claude/skills/ecommerce-premium",
-      "targetPath": "antigravity/skills/ecommerce-premium",
-      "manifestExpectedTreeSha256": null,
-      "sourceTreeSha256": "4111e54adffb868f7fa5f527613ed5576cb9cf17a8e82604cfc5b0dacefc253f",
-      "targetTreeSha256": "4111e54adffb868f7fa5f527613ed5576cb9cf17a8e82604cfc5b0dacefc253f",
-      "sourceSkillMdSha256": "9ddf40aab8c186ab7f3046c811e4ba99d739d08835599da9a6b39004d054338b",
-      "targetSkillMdSha256": "9ddf40aab8c186ab7f3046c811e4ba99d739d08835599da9a6b39004d054338b",
-      "fileCount": 1,
-      "identicalToSource": true,
-      "preservedGuards": [],
-      "adaptations": []
-    },
-    {
-      "name": "webapp-testing",
-      "group": "web",
-      "status": "imported-direct",
-      "activation": "auto",
-      "origin": "anthropics/skills",
-      "version": "upstream (anthropics/skills@e4bb5d9)",
-      "license": "Apache-2.0",
-      "sourcePath": "claude/skills/webapp-testing",
-      "targetPath": "antigravity/skills/webapp-testing",
-      "manifestExpectedTreeSha256": "564acfdb5fc84463905a3c4e2562cb325ae6ffaf2a4bac92d93777373363501f",
-      "sourceTreeSha256": "564acfdb5fc84463905a3c4e2562cb325ae6ffaf2a4bac92d93777373363501f",
-      "targetTreeSha256": "564acfdb5fc84463905a3c4e2562cb325ae6ffaf2a4bac92d93777373363501f",
-      "sourceSkillMdSha256": "51b7349e77ec63b7744a6f63647e7566a0b4d2e301121cc10e8c2113af6556a2",
-      "targetSkillMdSha256": "51b7349e77ec63b7744a6f63647e7566a0b4d2e301121cc10e8c2113af6556a2",
-      "fileCount": 6,
-      "identicalToSource": true,
-      "preservedGuards": [],
-      "adaptations": []
-    },
-    {
-      "name": "product-marketing",
-      "group": "marketing",
-      "status": "imported-direct",
-      "activation": "auto",
-      "origin": "coreyhaines31/marketingskills",
-      "version": "2.2.3",
-      "license": "MIT",
-      "sourcePath": "claude/skills/product-marketing",
-      "targetPath": "antigravity/skills/product-marketing",
-      "manifestExpectedTreeSha256": "48665d458dd8421ea8efe7c8d462c734b3d1784bc1a1eced5574ca985117ee6e",
-      "sourceTreeSha256": "48665d458dd8421ea8efe7c8d462c734b3d1784bc1a1eced5574ca985117ee6e",
-      "targetTreeSha256": "48665d458dd8421ea8efe7c8d462c734b3d1784bc1a1eced5574ca985117ee6e",
-      "sourceSkillMdSha256": "8dbccc22998b3cac194c3509fa93d119163b82c9b0a1ce573e6737e5a5ccf555",
-      "targetSkillMdSha256": "8dbccc22998b3cac194c3509fa93d119163b82c9b0a1ce573e6737e5a5ccf555",
-      "fileCount": 3,
-      "identicalToSource": true,
-      "preservedGuards": [],
-      "adaptations": []
+      "name": "caveman",
+      "group": "core",
+      "status": "adapted",
+      "activation": "manual-only",
+      "origin": "JuliusBrussee/caveman",
+      "version": "5.0.0",
+      "license": "Apache-2.0 / MIT",
+      "sourcePath": "claude/skills/caveman",
+      "targetPath": "antigravity/skills/caveman",
+      "manifestExpectedTreeSha256": "93f9144eb06452233b1e0af7f92daa1a1f6437dcb474cf55095c92dff55fe7e6",
+      "sourceTreeSha256": "93f9144eb06452233b1e0af7f92daa1a1f6437dcb474cf55095c92dff55fe7e6",
+      "targetTreeSha256": "f16cccb65f9fbe9b97dbc39dcaa84f1a260bc97f1728b0466f527731b12cdf74",
+      "sourceSkillMdSha256": "415d43518f2b1a9498c15a445d4657117b129ee5e81b19454ce348439cc6672b",
+      "targetSkillMdSha256": "2aaee5ce80de9b66874f73c815af6d88895c9a951149379c1586db147e0153af",
+      "fileCount": 2,
+      "identicalToSource": false,
+      "preservedGuards": [
+        "Full upstream v5.0.0 body untouched",
+        "All 9 rules and When to break the rules intact",
+        "Original NOTICE.md preserved"
+      ],
+      "adaptations": [
+        "Restricted frontmatter description to MANUAL ONLY (removed generic be brief / less tokens triggers)",
+        "Added delimited ANTIGRAVITY ADAPTATION block documenting manual activation, no hooks, and moderate-only intensity"
+      ]
     },
     {
       "name": "copywriting",
@@ -163,66 +113,6 @@
       "sourceSkillMdSha256": "86dc0466493e8ac59ab17a8f28fd1403e2a322921ed2a8f96b2d0c442ad99d01",
       "targetSkillMdSha256": "86dc0466493e8ac59ab17a8f28fd1403e2a322921ed2a8f96b2d0c442ad99d01",
       "fileCount": 5,
-      "identicalToSource": true,
-      "preservedGuards": [],
-      "adaptations": []
-    },
-    {
-      "name": "ad-creative",
-      "group": "marketing",
-      "status": "imported-direct",
-      "activation": "auto",
-      "origin": "coreyhaines31/marketingskills",
-      "version": "2.13.5",
-      "license": "MIT",
-      "sourcePath": "claude/skills/ad-creative",
-      "targetPath": "antigravity/skills/ad-creative",
-      "manifestExpectedTreeSha256": "a0da8dbc33eb42dea16d3c7b5c6dc1a998139561ee051ca898b1b9c79c8d4bf7",
-      "sourceTreeSha256": "a0da8dbc33eb42dea16d3c7b5c6dc1a998139561ee051ca898b1b9c79c8d4bf7",
-      "targetTreeSha256": "a0da8dbc33eb42dea16d3c7b5c6dc1a998139561ee051ca898b1b9c79c8d4bf7",
-      "sourceSkillMdSha256": "3bbdaafe85e7be03eb8501919eafbc804dbf6052c1597d3afff7756c1d72667f",
-      "targetSkillMdSha256": "3bbdaafe85e7be03eb8501919eafbc804dbf6052c1597d3afff7756c1d72667f",
-      "fileCount": 14,
-      "identicalToSource": true,
-      "preservedGuards": [],
-      "adaptations": []
-    },
-    {
-      "name": "video",
-      "group": "marketing",
-      "status": "imported-direct",
-      "activation": "auto",
-      "origin": "coreyhaines31/marketingskills",
-      "version": "2.4.7",
-      "license": "MIT",
-      "sourcePath": "claude/skills/video",
-      "targetPath": "antigravity/skills/video",
-      "manifestExpectedTreeSha256": "8677c7d96d51ea73a5c92464058d60b8f50743cca794e05e6aa108f48f218b9c",
-      "sourceTreeSha256": "8677c7d96d51ea73a5c92464058d60b8f50743cca794e05e6aa108f48f218b9c",
-      "targetTreeSha256": "8677c7d96d51ea73a5c92464058d60b8f50743cca794e05e6aa108f48f218b9c",
-      "sourceSkillMdSha256": "cbc6483db9cd316dc49166c8ab03340c1a1fbac5ff0101b61bd2131f91aaebdd",
-      "targetSkillMdSha256": "cbc6483db9cd316dc49166c8ab03340c1a1fbac5ff0101b61bd2131f91aaebdd",
-      "fileCount": 6,
-      "identicalToSource": true,
-      "preservedGuards": [],
-      "adaptations": []
-    },
-    {
-      "name": "social",
-      "group": "marketing",
-      "status": "imported-direct",
-      "activation": "auto",
-      "origin": "coreyhaines31/marketingskills",
-      "version": "2.6.1",
-      "license": "MIT",
-      "sourcePath": "claude/skills/social",
-      "targetPath": "antigravity/skills/social",
-      "manifestExpectedTreeSha256": "f2ea05405b05de62d9f3e391aadab55e4545b464f28648ae2db423dbe0a3c533",
-      "sourceTreeSha256": "f2ea05405b05de62d9f3e391aadab55e4545b464f28648ae2db423dbe0a3c533",
-      "targetTreeSha256": "f2ea05405b05de62d9f3e391aadab55e4545b464f28648ae2db423dbe0a3c533",
-      "sourceSkillMdSha256": "d432139c55f101161116037978f3a4e73e83019788f5de62aea05308e849e991",
-      "targetSkillMdSha256": "d432139c55f101161116037978f3a4e73e83019788f5de62aea05308e849e991",
-      "fileCount": 13,
       "identicalToSource": true,
       "preservedGuards": [],
       "adaptations": []
@@ -248,6 +138,174 @@
       "adaptations": []
     },
     {
+      "name": "ecommerce-premium",
+      "group": "web",
+      "status": "imported-direct",
+      "activation": "auto",
+      "origin": "local",
+      "version": "1",
+      "license": "local",
+      "sourcePath": "claude/skills/ecommerce-premium",
+      "targetPath": "antigravity/skills/ecommerce-premium",
+      "manifestExpectedTreeSha256": null,
+      "sourceTreeSha256": "4111e54adffb868f7fa5f527613ed5576cb9cf17a8e82604cfc5b0dacefc253f",
+      "targetTreeSha256": "4111e54adffb868f7fa5f527613ed5576cb9cf17a8e82604cfc5b0dacefc253f",
+      "sourceSkillMdSha256": "9ddf40aab8c186ab7f3046c811e4ba99d739d08835599da9a6b39004d054338b",
+      "targetSkillMdSha256": "9ddf40aab8c186ab7f3046c811e4ba99d739d08835599da9a6b39004d054338b",
+      "fileCount": 1,
+      "identicalToSource": true,
+      "preservedGuards": [],
+      "adaptations": []
+    },
+    {
+      "name": "frontend-design",
+      "group": "web",
+      "status": "imported-direct",
+      "activation": "auto",
+      "origin": "anthropics/skills",
+      "version": "upstream (anthropics/skills@e4bb5d9)",
+      "license": "Apache-2.0",
+      "sourcePath": "claude/skills/frontend-design",
+      "targetPath": "antigravity/skills/frontend-design",
+      "manifestExpectedTreeSha256": "19de668f2da4a0cd78cce1a5e7e10094ac01d0feb80bcc7190fee085ce49df32",
+      "sourceTreeSha256": "19de668f2da4a0cd78cce1a5e7e10094ac01d0feb80bcc7190fee085ce49df32",
+      "targetTreeSha256": "19de668f2da4a0cd78cce1a5e7e10094ac01d0feb80bcc7190fee085ce49df32",
+      "sourceSkillMdSha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+      "targetSkillMdSha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+      "fileCount": 2,
+      "identicalToSource": true,
+      "preservedGuards": [],
+      "adaptations": []
+    },
+    {
+      "name": "humanizer",
+      "group": "core",
+      "status": "adapted",
+      "activation": "manual-only",
+      "origin": "blader/humanizer (humanizer-main.zip supplied by owner)",
+      "version": "4.0.0",
+      "license": "MIT (Siqi Chen)",
+      "sourcePath": "claude/skills/humanizer",
+      "targetPath": "antigravity/skills/humanizer",
+      "manifestExpectedTreeSha256": "e59bfa46154384c9a93748ddcddb74446e6463d1e51d658adf85406cc35078b3",
+      "sourceTreeSha256": "e59bfa46154384c9a93748ddcddb74446e6463d1e51d658adf85406cc35078b3",
+      "targetTreeSha256": "0ee6e5f3dcab54433a523bbb55bee31a62bc57f7ff55939b3173109bae7b3ebd",
+      "sourceSkillMdSha256": "eea217e9e3805e10597ec7fc89d181f8c8b4a30299d2c4a773ba4bcc6b9b3395",
+      "targetSkillMdSha256": "ac8c98e1072c7d45dc6985330c980d585bde32123b33380a3b0a9ff10cd180fa",
+      "fileCount": 3,
+      "identicalToSource": false,
+      "preservedGuards": [
+        "Commercial BEGIN/END LOCAL GUARD preserved verbatim",
+        "MIT LICENSE preserved",
+        "Full upstream v4.0.0 body preserved verbatim",
+        "Original NOTICE.md preserved"
+      ],
+      "adaptations": [
+        "Removed Claude Code-only disable-model-invocation frontmatter key",
+        "Enforced MANUAL ONLY in description",
+        "Added delimited ANTIGRAVITY ADAPTATION block below LOCAL GUARD"
+      ]
+    },
+    {
+      "name": "napkin",
+      "group": "core",
+      "status": "adapted",
+      "activation": "auto",
+      "origin": "blader/napkin",
+      "version": "6.0.0",
+      "license": "MIT (blader)",
+      "sourcePath": "claude/skills/napkin",
+      "targetPath": "antigravity/skills/napkin",
+      "manifestExpectedTreeSha256": "50e6283c51688e1a41983833a2f4afbce86a4011cdf4646347eec35915002f61",
+      "sourceTreeSha256": "50e6283c51688e1a41983833a2f4afbce86a4011cdf4646347eec35915002f61",
+      "targetTreeSha256": "3e3058970419f28fd755746901508b127eca61bf982a0fecda79037a16c4bbf5",
+      "sourceSkillMdSha256": "6c6558839381d197f5aef7906df95a5ac8b4601462f13895503c28119dcee93e",
+      "targetSkillMdSha256": "c33625c57b1c26893f6b42aef0a86aef0d716996678917d8a86bf4edf980c959",
+      "fileCount": 3,
+      "identicalToSource": false,
+      "preservedGuards": [
+        "LOCAL GUARD (read-only safety, no secrets/cross-client leakage, project-memory boundary)",
+        "MIT LICENSE preserved",
+        "Upstream v6.0.0 body preserved verbatim",
+        "No extra hooks"
+      ],
+      "adaptations": [
+        "Added delimited ANTIGRAVITY ADAPTATION block supporting .claude/napkin.md and .agents/napkin.md interoperability without hooks"
+      ]
+    },
+    {
+      "name": "ponytail",
+      "group": "core",
+      "status": "adapted",
+      "activation": "manual-only",
+      "origin": "DietrichGebert/ponytail",
+      "version": "upstream (DietrichGebert/ponytail@ebd8654)",
+      "license": "MIT (DietrichGebert)",
+      "sourcePath": "claude/skills/ponytail",
+      "targetPath": "antigravity/skills/ponytail",
+      "manifestExpectedTreeSha256": "91eb0926f488d24074b1477a4f48140f76e43caf4f8dacaa7f10788d963603fb",
+      "sourceTreeSha256": "91eb0926f488d24074b1477a4f48140f76e43caf4f8dacaa7f10788d963603fb",
+      "targetTreeSha256": "ba5c7c76c11290371050f9ac3e6fbdbf5c9f35bd598706cadd3d758d3e26ecb8",
+      "sourceSkillMdSha256": "944eac39434fd540081159017f96cb6d44c2b0cd891e2ad9047530d857dab77f",
+      "targetSkillMdSha256": "ea95f59ca94b7f688c96f749be8625b683d1aaf0b616b81421b15cf1abff5ad7",
+      "fileCount": 3,
+      "identicalToSource": false,
+      "preservedGuards": [
+        "LOCAL GUARD (MANUAL ONLY, no plugin/hooks/statusline, preserve security/validation/accessibility)",
+        "MIT LICENSE and NOTICE.md preserved",
+        "Upstream body preserved verbatim"
+      ],
+      "adaptations": [
+        "Removed Claude Code-only disable-model-invocation and argument-hint frontmatter keys",
+        "Enforced MANUAL ONLY in description",
+        "Added delimited ANTIGRAVITY ADAPTATION block"
+      ]
+    },
+    {
+      "name": "ponytail-review",
+      "group": "web",
+      "status": "imported-direct",
+      "activation": "auto",
+      "origin": "DietrichGebert/ponytail",
+      "version": "upstream (DietrichGebert/ponytail@ebd8654)",
+      "license": "MIT (DietrichGebert)",
+      "sourcePath": "claude/skills/ponytail-review",
+      "targetPath": "antigravity/skills/ponytail-review",
+      "manifestExpectedTreeSha256": "f58d103da47d372848d9a0b7dabc59304ed683a3b4a4e6983f58c53917f0836a",
+      "sourceTreeSha256": "f58d103da47d372848d9a0b7dabc59304ed683a3b4a4e6983f58c53917f0836a",
+      "targetTreeSha256": "f58d103da47d372848d9a0b7dabc59304ed683a3b4a4e6983f58c53917f0836a",
+      "sourceSkillMdSha256": "33fe4ebe22a460924e5d4a261e223df22e409cc94ab76182bee9fb91a3ef022e",
+      "targetSkillMdSha256": "33fe4ebe22a460924e5d4a261e223df22e409cc94ab76182bee9fb91a3ef022e",
+      "fileCount": 3,
+      "identicalToSource": true,
+      "preservedGuards": [
+        "Read-only review (changes no code)",
+        "MIT LICENSE and NOTICE.md preserved",
+        "No plugin/hooks/statusline"
+      ],
+      "adaptations": []
+    },
+    {
+      "name": "product-marketing",
+      "group": "marketing",
+      "status": "imported-direct",
+      "activation": "auto",
+      "origin": "coreyhaines31/marketingskills",
+      "version": "2.2.3",
+      "license": "MIT",
+      "sourcePath": "claude/skills/product-marketing",
+      "targetPath": "antigravity/skills/product-marketing",
+      "manifestExpectedTreeSha256": "48665d458dd8421ea8efe7c8d462c734b3d1784bc1a1eced5574ca985117ee6e",
+      "sourceTreeSha256": "48665d458dd8421ea8efe7c8d462c734b3d1784bc1a1eced5574ca985117ee6e",
+      "targetTreeSha256": "48665d458dd8421ea8efe7c8d462c734b3d1784bc1a1eced5574ca985117ee6e",
+      "sourceSkillMdSha256": "8dbccc22998b3cac194c3509fa93d119163b82c9b0a1ce573e6737e5a5ccf555",
+      "targetSkillMdSha256": "8dbccc22998b3cac194c3509fa93d119163b82c9b0a1ce573e6737e5a5ccf555",
+      "fileCount": 3,
+      "identicalToSource": true,
+      "preservedGuards": [],
+      "adaptations": []
+    },
+    {
       "name": "seo-audit",
       "group": "marketing",
       "status": "imported-direct",
@@ -263,6 +321,26 @@
       "sourceSkillMdSha256": "91bad6e5a85a8fef21c8d03876978e4e4e15c23a0785bb7471100d9f3a4beea8",
       "targetSkillMdSha256": "91bad6e5a85a8fef21c8d03876978e4e4e15c23a0785bb7471100d9f3a4beea8",
       "fileCount": 9,
+      "identicalToSource": true,
+      "preservedGuards": [],
+      "adaptations": []
+    },
+    {
+      "name": "social",
+      "group": "marketing",
+      "status": "imported-direct",
+      "activation": "auto",
+      "origin": "coreyhaines31/marketingskills",
+      "version": "2.6.1",
+      "license": "MIT",
+      "sourcePath": "claude/skills/social",
+      "targetPath": "antigravity/skills/social",
+      "manifestExpectedTreeSha256": "f2ea05405b05de62d9f3e391aadab55e4545b464f28648ae2db423dbe0a3c533",
+      "sourceTreeSha256": "f2ea05405b05de62d9f3e391aadab55e4545b464f28648ae2db423dbe0a3c533",
+      "targetTreeSha256": "f2ea05405b05de62d9f3e391aadab55e4545b464f28648ae2db423dbe0a3c533",
+      "sourceSkillMdSha256": "d432139c55f101161116037978f3a4e73e83019788f5de62aea05308e849e991",
+      "targetSkillMdSha256": "d432139c55f101161116037978f3a4e73e83019788f5de62aea05308e849e991",
+      "fileCount": 13,
       "identicalToSource": true,
       "preservedGuards": [],
       "adaptations": []
@@ -297,62 +375,6 @@
       ]
     },
     {
-      "name": "caveman",
-      "group": "core",
-      "status": "adapted",
-      "activation": "manual-only",
-      "origin": "JuliusBrussee/caveman",
-      "version": "5.0.0",
-      "license": "Apache-2.0 / MIT",
-      "sourcePath": "claude/skills/caveman",
-      "targetPath": "antigravity/skills/caveman",
-      "manifestExpectedTreeSha256": "93f9144eb06452233b1e0af7f92daa1a1f6437dcb474cf55095c92dff55fe7e6",
-      "sourceTreeSha256": "93f9144eb06452233b1e0af7f92daa1a1f6437dcb474cf55095c92dff55fe7e6",
-      "targetTreeSha256": "f16cccb65f9fbe9b97dbc39dcaa84f1a260bc97f1728b0466f527731b12cdf74",
-      "sourceSkillMdSha256": "415d43518f2b1a9498c15a445d4657117b129ee5e81b19454ce348439cc6672b",
-      "targetSkillMdSha256": "2aaee5ce80de9b66874f73c815af6d88895c9a951149379c1586db147e0153af",
-      "fileCount": 2,
-      "identicalToSource": false,
-      "preservedGuards": [
-        "Full upstream v5.0.0 body untouched",
-        "All 9 rules and When to break the rules intact",
-        "Original NOTICE.md preserved"
-      ],
-      "adaptations": [
-        "Restricted frontmatter description to MANUAL ONLY (removed generic be brief / less tokens triggers)",
-        "Added delimited ANTIGRAVITY ADAPTATION block documenting manual activation, no hooks, and moderate-only intensity"
-      ]
-    },
-    {
-      "name": "humanizer",
-      "group": "core",
-      "status": "adapted",
-      "activation": "manual-only",
-      "origin": "blader/humanizer (humanizer-main.zip supplied by owner)",
-      "version": "4.0.0",
-      "license": "MIT (Siqi Chen)",
-      "sourcePath": "claude/skills/humanizer",
-      "targetPath": "antigravity/skills/humanizer",
-      "manifestExpectedTreeSha256": "e59bfa46154384c9a93748ddcddb74446e6463d1e51d658adf85406cc35078b3",
-      "sourceTreeSha256": "e59bfa46154384c9a93748ddcddb74446e6463d1e51d658adf85406cc35078b3",
-      "targetTreeSha256": "0ee6e5f3dcab54433a523bbb55bee31a62bc57f7ff55939b3173109bae7b3ebd",
-      "sourceSkillMdSha256": "eea217e9e3805e10597ec7fc89d181f8c8b4a30299d2c4a773ba4bcc6b9b3395",
-      "targetSkillMdSha256": "ac8c98e1072c7d45dc6985330c980d585bde32123b33380a3b0a9ff10cd180fa",
-      "fileCount": 3,
-      "identicalToSource": false,
-      "preservedGuards": [
-        "Commercial BEGIN/END LOCAL GUARD preserved verbatim",
-        "MIT LICENSE preserved",
-        "Full upstream v4.0.0 body preserved verbatim",
-        "Original NOTICE.md preserved"
-      ],
-      "adaptations": [
-        "Removed Claude Code-only disable-model-invocation frontmatter key",
-        "Enforced MANUAL ONLY in description",
-        "Added delimited ANTIGRAVITY ADAPTATION block below LOCAL GUARD"
-      ]
-    },
-    {
       "name": "untangle-codebase",
       "group": "web",
       "status": "adapted",
@@ -382,30 +404,44 @@
       ]
     },
     {
-      "name": "web-motion-design",
+      "name": "vercel-react-best-practices",
       "group": "web",
-      "status": "adapted",
+      "status": "imported-direct",
       "activation": "auto",
-      "origin": "local",
-      "version": "1",
-      "license": "local",
-      "sourcePath": "claude/skills/web-motion-design",
-      "targetPath": "antigravity/skills/web-motion-design",
-      "manifestExpectedTreeSha256": null,
-      "sourceTreeSha256": "ed552e8041c39c26b12edf50f978d1487d7cbbb24b443f33dcca3bdfc2ab6dca",
-      "targetTreeSha256": "56c85d194b8d9c8fcb697c6c70975e27a9a911637f9853e09fc2cc0ee8371458",
-      "sourceSkillMdSha256": "5f5a2a07feafcea7f7ecfa4b313d229c322bd86447b77de6988ef471e6203c51",
-      "targetSkillMdSha256": "5545df56fd24fdfd8d94d9897e2126233203e8c4c0eb4b5e793821c796512663",
-      "fileCount": 2,
-      "identicalToSource": false,
-      "preservedGuards": [
-        "Sections 1-5 and 7 preserved verbatim",
-        "30 frames / 512px budget and privacy guard preserved",
-        "Project-local dependencies only"
-      ],
-      "adaptations": [
-        "Updated Section 6 to remove /watch plugin dependency (not installed in Phase 1) and direct local ffmpeg usage"
-      ]
+      "origin": "vercel-labs/agent-skills",
+      "version": "1.0.0",
+      "license": "MIT",
+      "sourcePath": "claude/skills/vercel-react-best-practices",
+      "targetPath": "antigravity/skills/vercel-react-best-practices",
+      "manifestExpectedTreeSha256": "06c92a29e848b85ceb9b0367d4384f67c51c20b0013dd29679a3d5163e8a34b7",
+      "sourceTreeSha256": "06c92a29e848b85ceb9b0367d4384f67c51c20b0013dd29679a3d5163e8a34b7",
+      "targetTreeSha256": "06c92a29e848b85ceb9b0367d4384f67c51c20b0013dd29679a3d5163e8a34b7",
+      "sourceSkillMdSha256": "71ed7794962fa6e803ee83030517b5b93a9f70fbfeb431ec4535c5480a8d8355",
+      "targetSkillMdSha256": "71ed7794962fa6e803ee83030517b5b93a9f70fbfeb431ec4535c5480a8d8355",
+      "fileCount": 76,
+      "identicalToSource": true,
+      "preservedGuards": [],
+      "adaptations": []
+    },
+    {
+      "name": "video",
+      "group": "marketing",
+      "status": "imported-direct",
+      "activation": "auto",
+      "origin": "coreyhaines31/marketingskills",
+      "version": "2.4.7",
+      "license": "MIT",
+      "sourcePath": "claude/skills/video",
+      "targetPath": "antigravity/skills/video",
+      "manifestExpectedTreeSha256": "8677c7d96d51ea73a5c92464058d60b8f50743cca794e05e6aa108f48f218b9c",
+      "sourceTreeSha256": "8677c7d96d51ea73a5c92464058d60b8f50743cca794e05e6aa108f48f218b9c",
+      "targetTreeSha256": "8677c7d96d51ea73a5c92464058d60b8f50743cca794e05e6aa108f48f218b9c",
+      "sourceSkillMdSha256": "cbc6483db9cd316dc49166c8ab03340c1a1fbac5ff0101b61bd2131f91aaebdd",
+      "targetSkillMdSha256": "cbc6483db9cd316dc49166c8ab03340c1a1fbac5ff0101b61bd2131f91aaebdd",
+      "fileCount": 6,
+      "identicalToSource": true,
+      "preservedGuards": [],
+      "adaptations": []
     },
     {
       "name": "video-marketing-studio",
@@ -433,38 +469,89 @@
         "Marked remotion-best-practices as optional/disabled in Phase 1",
         "Updated Section 6 to remove /watch plugin dependency and use local ffmpeg/ffprobe recipes from Section 4"
       ]
+    },
+    {
+      "name": "web-motion-design",
+      "group": "web",
+      "status": "adapted",
+      "activation": "auto",
+      "origin": "local",
+      "version": "1",
+      "license": "local",
+      "sourcePath": "claude/skills/web-motion-design",
+      "targetPath": "antigravity/skills/web-motion-design",
+      "manifestExpectedTreeSha256": null,
+      "sourceTreeSha256": "ed552e8041c39c26b12edf50f978d1487d7cbbb24b443f33dcca3bdfc2ab6dca",
+      "targetTreeSha256": "56c85d194b8d9c8fcb697c6c70975e27a9a911637f9853e09fc2cc0ee8371458",
+      "sourceSkillMdSha256": "5f5a2a07feafcea7f7ecfa4b313d229c322bd86447b77de6988ef471e6203c51",
+      "targetSkillMdSha256": "5545df56fd24fdfd8d94d9897e2126233203e8c4c0eb4b5e793821c796512663",
+      "fileCount": 2,
+      "identicalToSource": false,
+      "preservedGuards": [
+        "Sections 1-5 and 7 preserved verbatim",
+        "30 frames / 512px budget and privacy guard preserved",
+        "Project-local dependencies only"
+      ],
+      "adaptations": [
+        "Updated Section 6 to remove /watch plugin dependency (not installed in Phase 1) and direct local ffmpeg usage"
+      ]
+    },
+    {
+      "name": "webapp-testing",
+      "group": "web",
+      "status": "imported-direct",
+      "activation": "auto",
+      "origin": "anthropics/skills",
+      "version": "upstream (anthropics/skills@e4bb5d9)",
+      "license": "Apache-2.0",
+      "sourcePath": "claude/skills/webapp-testing",
+      "targetPath": "antigravity/skills/webapp-testing",
+      "manifestExpectedTreeSha256": "564acfdb5fc84463905a3c4e2562cb325ae6ffaf2a4bac92d93777373363501f",
+      "sourceTreeSha256": "564acfdb5fc84463905a3c4e2562cb325ae6ffaf2a4bac92d93777373363501f",
+      "targetTreeSha256": "564acfdb5fc84463905a3c4e2562cb325ae6ffaf2a4bac92d93777373363501f",
+      "sourceSkillMdSha256": "51b7349e77ec63b7744a6f63647e7566a0b4d2e301121cc10e8c2113af6556a2",
+      "targetSkillMdSha256": "51b7349e77ec63b7744a6f63647e7566a0b4d2e301121cc10e8c2113af6556a2",
+      "fileCount": 6,
+      "identicalToSource": true,
+      "preservedGuards": [],
+      "adaptations": []
     }
   ],
-  "excludedInPhase1": [
+  "excludedOrDeferred": [
+    {
+      "name": "claude-mem (thedotmack/claude-mem)",
+      "status": "excluded",
+      "reason": "AGPL-3.0, requires Bun + daemon + 7 hooks + background token spend; conflicts with Napkin"
+    },
+    {
+      "name": "graphify",
+      "status": "deferred-wave-3",
+      "reason": "Deferred to Wave 3; requires uv/pipx; avoid PreToolUse hooks and Cloud"
+    },
+    {
+      "name": "agent-desktop (vercel-labs/agent-desktop)",
+      "status": "deferred-wave-3",
+      "reason": "Deferred to Wave 3; native desktop UIA carries high screen-privacy risk"
+    },
     {
       "name": "web-design-guidelines",
-      "type": "skill-fetch",
-      "reason": "Not vendored in repo (redistribute: false); excluded from Phase 1 per owner directive"
+      "status": "claude-fetch-only",
+      "reason": "Not redistributed (redistribute: false); fetched by Claude installer"
     },
     {
       "name": "remotion-best-practices",
-      "type": "skill-fetch-optional",
-      "reason": "No license declared (optional, enabledByDefault: false); excluded from Phase 1"
+      "status": "excluded-no-license",
+      "reason": "No license declared; disabled by default"
     },
     {
       "name": "watch@claude-video",
-      "type": "claude-plugin",
-      "reason": "Full Claude Code plugin with hooks/hooks.json; excluded from Phase 1 per owner directive"
-    },
-    {
-      "name": "opus-architect / sonnet-builder / haiku-scout",
-      "type": "claude-subagents",
-      "reason": "Claude Code model-router subagents; excluded from Phase 1 per owner directive"
+      "status": "claude-plugin-only",
+      "reason": "Full Claude Code plugin with hooks; kept Claude-only"
     },
     {
       "name": "rtk hook claude",
-      "type": "claude-hook",
-      "reason": "Claude Code PreToolUse/Bash hook incompatible with Antigravity; excluded from Phase 1"
-    },
-    {
-      "name": "ponytail (DietrichGebert/ponytail)",
-      "type": "external-skill",
-      "reason": "Evaluated separately; installation deferred per owner directive"
+      "status": "claude-hook-only",
+      "reason": "Claude Code PreToolUse/Bash hook incompatible with Antigravity"
     }
   ]
 }

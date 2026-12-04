@@ -11,7 +11,7 @@
 - Comandos ruidosos via `run_command` (`git`, `npm`, testes, builds, listagens): limitar saída na origem (`--stat`, `-n`, `--quiet`, `-v error`, `Select-Object -First`) e nunca repetir logs inteiros na resposta; citar apenas a linha de erro decisiva. *(Nota: o hook RTK permanece exclusivo do Claude Code e não é utilizado no Antigravity.)*
 - Erros, códigos de saída e avisos de segurança nunca são omitidos.
 - Skills (progressive disclosure): deixar a descoberta nativa do Antigravity escolher e carregar somente a skill que a tarefa pede.
-- Skills marcadas como `MANUAL ONLY` (`caveman`, `humanizer`, `untangle-codebase`): **nunca** ativar automaticamente; executar somente mediante solicitação explícita do usuário.
+- Skills marcadas como `MANUAL ONLY` (`caveman`, `humanizer`, `untangle-codebase`, `ponytail`): **nunca** ativar automaticamente; executar somente mediante solicitação explícita do usuário.
 - Subagentes (`invoke_subagent`): usar somente para trabalho realmente paralelo ou buscas amplas onde o ganho seja claro; nunca duplicar uma busca já feita; tarefas triviais ficam na sessão atual.
 - Respostas: resposta primeiro, sem introduções, recapitulações ou narração de cada comando. Não repetir o plano já combinado.
 - Tarefas longas: usar checkpoint compacto (`Feito / Pendente / Próximo`) em vez de resumos extensos.
@@ -23,8 +23,8 @@
 - Texto persistido (código, comentários, commits, docs, relatórios) sempre em prosa normal e completa — nunca comprimido.
 
 ## Projetos, marcas e memória
-- Identidade visual, tom e dados de cliente vêm **somente** do `docs/BRAND.md` do projeto atual. Quando skills de marketing consultarem `.agents/brand.md`, priorizar `docs/BRAND.md` caso exista. Nunca levar marca, textos ou dados de um projeto/cliente para outro. Sem `BRAND.md`: perguntar ou usar placeholders neutros.
-- Memória de projeto (`docs/PROJECT-MAP.md`, `CHECKPOINT.md`, `DECISIONS.md`, `ASSETS-INDEX.md`, `.agents/product-marketing.md`): ler sob demanda, nunca tudo de uma vez.
+- Identidade visual, tom e dados de cliente vêm **somente** do `docs/BRAND.md` do projeto atual (`docs/DESIGN.md` apenas detalha tokens de UI subordinados a `docs/BRAND.md`). Quando skills de marketing consultarem `.agents/brand.md`, priorizar `docs/BRAND.md` caso exista. Nunca levar marca, textos ou dados de um projeto/cliente para outro. Sem `BRAND.md`: perguntar ou usar placeholders neutros.
+- Memória de projeto (`docs/PROJECT-MAP.md`, `CHECKPOINT.md`, `DECISIONS.md`, `DESIGN.md`, `ASSETS-INDEX.md`, `.claude/napkin.md` / `.agents/napkin.md`, `.agents/product-marketing.md`): ler sob demanda, nunca tudo de uma vez.
 - Dependências de web e vídeo (`gsap`, `motion`, `three`, `@react-three/fiber`, `@react-three/drei`, `@google/model-viewer`, `remotion`, `@remotion/cli`, `playwright` em `.venv`) **somente dentro do projeto**, nunca globais.
 - Referência de `vercel-react-best-practices`: ler `rules/*.md` sob demanda; não promover o arquivo compilado `AGENTS.md` (108 KB) interno da skill para regra global.
 - Análise de vídeo e mídia: processamento estritamente local (`ffmpeg`/`ffprobe`); nada de envio a Gemini/OpenAI/Groq, cookies de navegador ou upload de vídeo privado/de cliente sem autorização explícita. *(O plugin Watch do Claude Code não está instalado nesta Fase 1.)*

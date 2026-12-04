@@ -1,7 +1,7 @@
 {
   "name": "CLAUDE-MASTER-SETUP",
-  "version": "1.1.0",
-  "phase": "06-final-validation",
+  "version": "2.0.0",
+  "phase": "v2-wave-01-core",
   "paths": {
     "claudeHome": "%USERPROFILE%\\.claude",
     "backupRoot": "%USERPROFILE%\\.claude-backups",
@@ -136,6 +136,19 @@
       "commit": "03ceb42f7fa2c4439aca01752118044baabffb8f",
       "license": "MIT",
       "version": "0.3.2"
+    },
+    "blader/napkin": {
+      "commit": "27fa60a895de4383b26a539136bc983155cb979c",
+      "license": "MIT",
+      "version": "6.0.0"
+    },
+    "DietrichGebert/ponytail": {
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "license": "MIT"
+    },
+    "VoltAgent/awesome-design-md": {
+      "commit": "dd50aa80080529ed23ef8e5a908e3fbd298ce625",
+      "license": "MIT (format reference only; neutral template in templates/project-memory/DESIGN.md; third-party brand tokens not redistributed)"
     }
   },
   "claude": {
@@ -168,6 +181,30 @@
         "upstreamLicenseSha256": "4ac4810254ab36d45419141aeb8e69bf50652cfafe5b2dab947d06d44e5cbf96",
         "treeSha256": "e59bfa46154384c9a93748ddcddb74446e6463d1e51d658adf85406cc35078b3",
         "localAdaptation": "disable-model-invocation: true (manual /humanizer) + delimited local guard preserving commercial content; see claude/skills/humanizer/NOTICE.md"
+      },
+      {
+        "name": "napkin",
+        "group": "core",
+        "origin": "blader/napkin",
+        "commit": "27fa60a895de4383b26a539136bc983155cb979c",
+        "version": "6.0.0",
+        "license": "MIT",
+        "upstreamSkillSha256": "3a4cae73a78a6bb97e9456ee28da3e1e60f414848e71ba24941d31f229ab9602",
+        "upstreamLicenseSha256": "311df79b86fcebfe76d3267fb4f786888b6263aa028488b1aa1e9bea3cb95836",
+        "treeSha256": "50e6283c51688e1a41983833a2f4afbce86a4011cdf4646347eec35915002f61",
+        "localAdaptation": "SKILL.md only (no extra hooks); delimited local guard enforcing read-only safety, no secrets/cross-client leakage, and boundary with project-memory templates; see claude/skills/napkin/NOTICE.md"
+      },
+      {
+        "name": "ponytail",
+        "group": "core",
+        "origin": "DietrichGebert/ponytail",
+        "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+        "license": "MIT",
+        "manualOnly": true,
+        "upstreamSkillSha256": "9badd22a32e19cb884e46dfa8d3aae82bb81dfa5484105b8b4f0262df823a509",
+        "upstreamLicenseSha256": "fb1bc6909ac3ef82d5c22106e32ef682b0cff66788fa915fb9b53b15c9d2f3ab",
+        "treeSha256": "91eb0926f488d24074b1477a4f48140f76e43caf4f8dacaa7f10788d963603fb",
+        "localAdaptation": "SKILL.md only (no plugin/hooks/statusline); disable-model-invocation: true (MANUAL ONLY /ponytail) + delimited local guard; see claude/skills/ponytail/NOTICE.md"
       },
       {
         "name": "frontend-design",
@@ -226,6 +263,16 @@
         "upstreamLicenseSha256": "cbe11503c54a6eeecf65772e66fbbca7a37750bff9812c742b11dca47ceb539c",
         "treeSha256": "cc5500635927ca1f2886229476afdeecab9e4ef15837203b5f9e6c13b6254ec0",
         "localAdaptation": "disable-model-invocation: true kept; delimited local guard: audit and report first, no changes until explicit scope approval, no global refactor by default; see claude/skills/untangle-codebase/NOTICE.md"
+      },
+      {
+        "name": "ponytail-review",
+        "group": "web",
+        "origin": "DietrichGebert/ponytail",
+        "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+        "license": "MIT",
+        "upstreamSkillSha256": "33fe4ebe22a460924e5d4a261e223df22e409cc94ab76182bee9fb91a3ef022e",
+        "upstreamLicenseSha256": "fb1bc6909ac3ef82d5c22106e32ef682b0cff66788fa915fb9b53b15c9d2f3ab",
+        "treeSha256": "f58d103da47d372848d9a0b7dabc59304ed683a3b4a4e6983f58c53917f0836a"
       },
       {
         "name": "remotion-best-practices",
@@ -368,6 +415,7 @@
       "CHECKPOINT.md",
       "DECISIONS.md",
       "BRAND.md",
+      "DESIGN.md",
       "ASSETS-INDEX.md"
     ]
   },

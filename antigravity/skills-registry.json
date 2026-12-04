@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.0.0",
   "integration": "CLAUDE-MASTER-SETUP V2 + Google Antigravity",
-  "phase": "v2-wave-01-core",
+  "phase": "v2-wave-02-strategy",
   "generatedAt": "2026-12-04",
   "scope": "workspace-local-only",
   "hashAlgorithm": "sha256 (vendor.mjs tree-hash compatible, LF-normalized text)",
@@ -24,9 +24,9 @@
     }
   },
   "summary": {
-    "totalSkillsImported": 21,
+    "totalSkillsImported": 25,
     "importedDirect": 13,
-    "adapted": 8,
+    "adapted": 12,
     "manualOnly": 4
   },
   "skills": [
@@ -156,6 +156,110 @@
       "identicalToSource": true,
       "preservedGuards": [],
       "adaptations": []
+    },
+    {
+      "name": "founder-board",
+      "group": "strategy",
+      "status": "adapted",
+      "activation": "auto",
+      "origin": "Jakeschincariol/founder-skill",
+      "version": "upstream (Jakeschincariol/founder-skill@fd9385b)",
+      "license": "MIT (Jake Schincariol)",
+      "sourcePath": "claude/skills/founder-board",
+      "targetPath": "antigravity/skills/founder-board",
+      "manifestExpectedTreeSha256": "e7054a148ccf6445c3c40603bf7f41f98069edd568cb0dd42299ce2b3c3f9a43",
+      "sourceTreeSha256": "e7054a148ccf6445c3c40603bf7f41f98069edd568cb0dd42299ce2b3c3f9a43",
+      "targetTreeSha256": "35c94225c7af83288a79975093cb4614db33ca7308b9f2b9e4174089765ed9ac",
+      "sourceSkillMdSha256": "d66f791d750602b9493b41a13ef15ca2590f72e5765e7b1bb7a9623d818079c8",
+      "targetSkillMdSha256": "70731d91b2a78896b99171a896f677f9e360c41849148dcca4f19dcb77f5d23d",
+      "fileCount": 4,
+      "identicalToSource": false,
+      "preservedGuards": [
+        "LOCAL GUARD (founder/ isolation, no marketing overlap, concise board)",
+        "MIT LICENSE & lenses.md preserved"
+      ],
+      "adaptations": [
+        "Removed Claude Code argument-hint frontmatter key",
+        "Added delimited ANTIGRAVITY ADAPTATION block"
+      ]
+    },
+    {
+      "name": "founder-cfo",
+      "group": "strategy",
+      "status": "adapted",
+      "activation": "auto",
+      "origin": "Jakeschincariol/founder-skill",
+      "version": "upstream (Jakeschincariol/founder-skill@fd9385b)",
+      "license": "MIT (Jake Schincariol)",
+      "sourcePath": "claude/skills/founder-cfo",
+      "targetPath": "antigravity/skills/founder-cfo",
+      "manifestExpectedTreeSha256": "91360d80ed74ccfe68c55d44e3ad7f1f2e0d6ae343a4b717cca825fe00370da0",
+      "sourceTreeSha256": "91360d80ed74ccfe68c55d44e3ad7f1f2e0d6ae343a4b717cca825fe00370da0",
+      "targetTreeSha256": "6a6d1174e004c76aa1bf18bbb00a82d26856f90f3be4d21db88bce1c74f56b94",
+      "sourceSkillMdSha256": "145065d6fe76ee1cb2353896cd454d92738d492f68b18c45a054329cef8d6fd7",
+      "targetSkillMdSha256": "dc4a71b0a2f8ae22823306bc6ccc0e1b6dbea8e650885e279d8e1ef2022ceb90",
+      "fileCount": 5,
+      "identicalToSource": false,
+      "preservedGuards": [
+        "LOCAL GUARD (founder/ isolation, stdlib Python unit_economics.py)",
+        "MIT LICENSE & example.json preserved"
+      ],
+      "adaptations": [
+        "Removed Claude Code argument-hint frontmatter key",
+        "Added delimited ANTIGRAVITY ADAPTATION block"
+      ]
+    },
+    {
+      "name": "founder-consumer",
+      "group": "strategy",
+      "status": "adapted",
+      "activation": "auto",
+      "origin": "Jakeschincariol/founder-skill",
+      "version": "upstream (Jakeschincariol/founder-skill@fd9385b)",
+      "license": "MIT (Jake Schincariol)",
+      "sourcePath": "claude/skills/founder-consumer",
+      "targetPath": "antigravity/skills/founder-consumer",
+      "manifestExpectedTreeSha256": "2514195158c148d296b2e2780773091b54d7f9bade3dd01ed3851da599cb7f49",
+      "sourceTreeSha256": "2514195158c148d296b2e2780773091b54d7f9bade3dd01ed3851da599cb7f49",
+      "targetTreeSha256": "a0f8122dffbef9cbcb4f46797ec19bce72fa46c9fbfba34d241d0330719136ac",
+      "sourceSkillMdSha256": "8ffebe4ee7d8e928b3f2e9fa85a2782a8a262ac0b9db5c1488745a474599f3ec",
+      "targetSkillMdSha256": "a0b66256b97817919a6c31a07f9e18fa6fded1fa636bedc07e3b3fc136cee2ee",
+      "fileCount": 6,
+      "identicalToSource": false,
+      "preservedGuards": [
+        "LOCAL GUARD (--quick default 20 personas to prevent token spikes, no marketing overlap, stdlib Python panel.py)",
+        "MIT LICENSE & examples preserved"
+      ],
+      "adaptations": [
+        "Removed Claude Code argument-hint frontmatter key",
+        "Added delimited ANTIGRAVITY ADAPTATION block"
+      ]
+    },
+    {
+      "name": "founder-plan",
+      "group": "strategy",
+      "status": "adapted",
+      "activation": "auto",
+      "origin": "Jakeschincariol/founder-skill",
+      "version": "upstream (Jakeschincariol/founder-skill@fd9385b)",
+      "license": "MIT (Jake Schincariol)",
+      "sourcePath": "claude/skills/founder-plan",
+      "targetPath": "antigravity/skills/founder-plan",
+      "manifestExpectedTreeSha256": "7a7febcc0c847518538ad38d11454a63821538e91cead6fcfbe9e0d3160250cc",
+      "sourceTreeSha256": "7a7febcc0c847518538ad38d11454a63821538e91cead6fcfbe9e0d3160250cc",
+      "targetTreeSha256": "e33e9f58be8d89b4216aea2c4727746f3da71b0b1e74309d9b236aa343e3c7c7",
+      "sourceSkillMdSha256": "c8fe57adf5c2fb3fa3e0cdc3cc98c3343df3c8a141175adba0cd035b6aad507f",
+      "targetSkillMdSha256": "3c567575ca27b173cbb421e414115a5d2d9d63161d6f19dc4fc24ffd58eda80a",
+      "fileCount": 4,
+      "identicalToSource": false,
+      "preservedGuards": [
+        "LOCAL GUARD (curated 4-skill strategy group, complements docs/BRAND.md & product-marketing, stdlib Python compile.py)",
+        "MIT LICENSE preserved"
+      ],
+      "adaptations": [
+        "Removed Claude Code argument-hint frontmatter key",
+        "Added delimited ANTIGRAVITY ADAPTATION block"
+      ]
     },
     {
       "name": "frontend-design",

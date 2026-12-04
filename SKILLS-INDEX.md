@@ -2,7 +2,7 @@
 
 Todas as skills ficam em `%USERPROFILE%\.claude\skills\<nome>` e são ativadas pela **descoberta nativa** do Claude Code. O modelo lê só o `description` de cada uma e carrega o corpo quando a tarefa combina; também dá para chamar com `/<nome>`. Não há roteador nem agente extra. Instalação e verificação: `installer\install.ps1` / `installer\doctor.ps1` (hash da pasta inteira conferido para tudo de terceiros).
 
-Legenda de origem: **A** = anthropics/skills@`e4bb5d9` (Apache-2.0) · **V** = vercel-labs/agent-skills@`5a37a63` · **R** = remotion-dev/skills@`a3f4098` · **M** = coreyhaines31/marketingskills@`2bf95ed` (MIT) · **C** = JuliusBrussee/caveman@v5.0.0 · **L** = própria (local) · **H** = blader/humanizer v4.0.0 (MIT, zip fornecido) · **U** = caldoai/skills@`d5b68da` (MIT) · **N** = blader/napkin@`27fa60a` v6.0.0 (MIT) · **P** = DietrichGebert/ponytail@`ebd8654` (MIT).
+Legenda de origem: **A** = anthropics/skills@`e4bb5d9` (Apache-2.0) · **V** = vercel-labs/agent-skills@`5a37a63` · **R** = remotion-dev/skills@`a3f4098` · **M** = coreyhaines31/marketingskills@`2bf95ed` (MIT) · **C** = JuliusBrussee/caveman@v5.0.0 · **L** = própria (local) · **H** = blader/humanizer v4.0.0 (MIT, zip fornecido) · **U** = caldoai/skills@`d5b68da` (MIT) · **N** = blader/napkin@`27fa60a` v6.0.0 (MIT) · **P** = DietrichGebert/ponytail@`ebd8654` (MIT) · **F** = Jakeschincariol/founder-skill@`fd9385b` (MIT).
 
 ## Núcleo (grupo `core`)
 | Skill | Versão | Fonte | Finalidade | Ativação |
@@ -42,6 +42,14 @@ Legenda de origem: **A** = anthropics/skills@`e4bb5d9` (Apache-2.0) · **V** = v
 | `social` | 2.6.1 | M | Conteúdo orgânico, roteiros curtos, calendários | posts, Reels/Shorts orgânicos |
 | `cro` | 2.0.6 | M | Conversão de landing/pricing/forms | "por que a página não converte" |
 | `seo-audit` | 2.2.10 | M | Auditoria SEO técnica e on-page, Core Web Vitals, SEO local | diagnóstico de SEO |
+
+## Estratégia (grupo opcional `strategy` — habilitado no perfil `home`, opcional no `work`)
+| Skill | Versão | Fonte | Finalidade | Ativação |
+|---|---|---|---|---|
+| `founder-board` | upstream | F (MIT; curada + guarda de isolamento) | Board de 3 lentes (Offers, Monopoly, Product) para pressionar e pontuar ideias de negócio | "testar minha ideia de negócio", `/founder-board` |
+| `founder-cfo` | upstream | F (MIT; curada + `unit_economics.py` stdlib) | Unit economics, margem real, ponto de equilíbrio, mês a mês do ano 1 e sensibilidade | "fazer os números", "unit economics", `/founder-cfo` |
+| `founder-consumer` | upstream | F (MIT; curada + `panel.py` stdlib + guarda `--quick`) | Painel simulado de compradores (padrão local `--quick` = 20 personas; `--n 100` só com confirmação explícita de tokens) | "validar demanda", "simular compradores", `/founder-consumer` |
+| `founder-plan` | upstream | F (MIT; curada + `compile.py` stdlib) | Compila os artefatos de `founder/` em plano de negócio + resumo executivo + veredito calculado | "escrever plano de negócio", `/founder-plan` |
 
 ## Removidas
 | Skill | Motivo |

@@ -15,6 +15,7 @@ Conteúdo de terceiros **versionado** neste repositório, sem modificações (ex
 | `napkin` (só SKILL.md e LICENSE) | blader/napkin (`27fa60a`, v6.0.0) | MIT © 2026 blader | `claude/skills/napkin/LICENSE` e `NOTICE.md`. **Com adaptação local** (bloco `LOCAL GUARD` delimitado, sem hooks; corpo original intacto) |
 | `ponytail-review` e `ponytail` (só SKILL.md e LICENSE) | DietrichGebert/ponytail (`ebd8654`) | MIT © 2026 DietrichGebert | `LICENSE` e `NOTICE.md` em cada pasta. Sem plugin, hooks Node.js ou statusline. `ponytail` com adaptação local (`disable-model-invocation: true`, `MANUAL ONLY` + bloco `LOCAL GUARD`) |
 | Template neutro `templates/project-memory/DESIGN.md` | Inspirado no formato `DESIGN.md` (Google Stitch / `VoltAgent/awesome-design-md`@`dd50aa8`) | MIT (estrutura de referência) | Template 100% neutro; nenhuma marca, logo ou token de terceiros redistribuído; subordinado a `docs/BRAND.md` |
+| `founder-board`, `founder-cfo`, `founder-consumer`, `founder-plan` | Jakeschincariol/founder-skill (`fd9385b`) | MIT © 2026 Jake Schincariol | `LICENSE` e `NOTICE.md` em cada pasta (seleção curada de 4 skills; scripts Python stdlib preservados; bloco `LOCAL GUARD` delimitado) |
 
 **Não versionados** (o instalador baixa do commit fixado e confere o hash):
 

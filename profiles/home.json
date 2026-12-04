@@ -1,6 +1,6 @@
 {
   "profile": "home",
-  "description": "Computador pessoal: admin disponivel. Web, video, marketing e tokens.",
+  "description": "Computador pessoal: admin disponivel. Web, video, marketing, tokens e grupo opcional strategy (V2).",
   "allowMachineScope": true,
   "groups": [
     "base",
@@ -11,7 +11,8 @@
     "core",
     "web",
     "video",
-    "marketing"
+    "marketing",
+    "strategy"
   ],
   "rtk": true,
   "plugins": [

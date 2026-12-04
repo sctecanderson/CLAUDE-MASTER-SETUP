@@ -106,3 +106,13 @@
   - Eventual promoção para escopo global (`~/.gemini/config/plugins/claude-master-antigravity/`).
   - Eventual extração controlada da skill `watch` isolada (sem plugin/hooks, com guarda `watch.defaults`).
   - Eventual download verificado de `web-design-guidelines` ou importação apenas-Markdown de `ponytail` / `ponytail-review`.
+
+## 7. Evolução V2 — Onda 2 (Founder Skill — grupo opcional `strategy` — 2026-12-04)
+
+- **Adicionadas (4 skills curadas — total 25 skills em `antigravity/skills/`):**
+  - `founder-board` (`Jakeschincariol/founder-skill@fd9385b`, MIT): board de 3 lentes (Offers, Monopoly, Product) + `lenses.md` + `LOCAL GUARD` de isolamento em `founder/`. `treeSha256`: `35c94225c7af83288a79975093cb4614db33ca7308b9f2b9e4174089765ed9ac`.
+  - `founder-cfo` (`Jakeschincariol/founder-skill@fd9385b`, MIT): unit economics + `unit_economics.py` (Python stdlib) + `example.json` + `LOCAL GUARD`. `treeSha256`: `6a6d1174e004c76aa1bf18bbb00a82d26856f90f3be4d21db88bce1c74f56b94`.
+  - `founder-consumer` (`Jakeschincariol/founder-skill@fd9385b`, MIT): painel de compradores + `panel.py` (Python stdlib) + exemplos + `LOCAL GUARD` impondo `--quick` (20 personas) como padrão local para evitar estouro de tokens antes de `--n 100`. `treeSha256`: `a0f8122dffbef9cbcb4f46797ec19bce72fa46c9fbfba34d241d0330719136ac`.
+  - `founder-plan` (`Jakeschincariol/founder-skill@fd9385b`, MIT): compilador de plano de negócio + `compile.py` (Python stdlib) + `LOCAL GUARD` integrando com `docs/BRAND.md` e `.agents/product-marketing.md`. `treeSha256`: `e33e9f58be8d89b4216aea2c4727746f3da71b0b1e74309d9b236aa343e3c7c7`.
+- **Omitidas de propósito (evitar sobreposição com `marketingskills` e `BRAND.md`):** `founder-marketing`, `founder-brand`, `founder-offer`, `founder-pricing`, `founder-competitors`, `founder-launch`, `founder-ops`.
+- **Perfis:** grupo `strategy` habilitado no perfil `home` e mantido opcional/desabilitado por padrão no perfil `work`.

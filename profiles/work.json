@@ -14,6 +14,9 @@
     "video",
     "marketing"
   ],
+  "optionalSkillGroups": [
+    "strategy"
+  ],
   "rtk": true,
   "plugins": [
     "watch"

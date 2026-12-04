@@ -1,7 +1,7 @@
 {
   "name": "CLAUDE-MASTER-SETUP",
   "version": "2.0.0",
-  "phase": "v2-wave-01-core",
+  "phase": "v2-wave-02-strategy",
   "paths": {
     "claudeHome": "%USERPROFILE%\\.claude",
     "backupRoot": "%USERPROFILE%\\.claude-backups",
@@ -149,6 +149,10 @@
     "VoltAgent/awesome-design-md": {
       "commit": "dd50aa80080529ed23ef8e5a908e3fbd298ce625",
       "license": "MIT (format reference only; neutral template in templates/project-memory/DESIGN.md; third-party brand tokens not redistributed)"
+    },
+    "Jakeschincariol/founder-skill": {
+      "commit": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d",
+      "license": "MIT (curated 4-skill strategy group; marketing/brand skills omitted to avoid overlap)"
     }
   },
   "claude": {
@@ -335,6 +339,54 @@
         "group": "marketing",
         "origin": "coreyhaines31/marketingskills",
         "treeSha256": "43853d259063b17a6697aef69da670cfe8cc2c10a2b46145a12cedb8507425d2"
+      },
+      {
+        "name": "founder-board",
+        "group": "strategy",
+        "optionalGroup": true,
+        "origin": "Jakeschincariol/founder-skill",
+        "commit": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d",
+        "license": "MIT",
+        "upstreamSkillSha256": "4e9868404b98ced245322d6c5d05ac6a3672960ecc0453338edc0d674b419a52",
+        "upstreamLicenseSha256": "857c8d5276809c8196b3cd7cb3300324768bfc562b2b6281b06d6865058e186c",
+        "treeSha256": "e7054a148ccf6445c3c40603bf7f41f98069edd568cb0dd42299ce2b3c3f9a43",
+        "localAdaptation": "Delimited local guard isolating founder/ per project and avoiding overlap with marketingskills; see claude/skills/founder-board/NOTICE.md"
+      },
+      {
+        "name": "founder-cfo",
+        "group": "strategy",
+        "optionalGroup": true,
+        "origin": "Jakeschincariol/founder-skill",
+        "commit": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d",
+        "license": "MIT",
+        "upstreamSkillSha256": "38cc75b484758bff0fb333f7703d0658a0969349d10bd664539f7a06e96917ce",
+        "upstreamLicenseSha256": "857c8d5276809c8196b3cd7cb3300324768bfc562b2b6281b06d6865058e186c",
+        "treeSha256": "91360d80ed74ccfe68c55d44e3ad7f1f2e0d6ae343a4b717cca825fe00370da0",
+        "localAdaptation": "Delimited local guard isolating founder/ per project (stdlib Python unit_economics.py); see claude/skills/founder-cfo/NOTICE.md"
+      },
+      {
+        "name": "founder-consumer",
+        "group": "strategy",
+        "optionalGroup": true,
+        "origin": "Jakeschincariol/founder-skill",
+        "commit": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d",
+        "license": "MIT",
+        "upstreamSkillSha256": "2f13355139a47ba1079dd7b4a16f719a4dbbf684813bb8193e33bdf85b75e1d0",
+        "upstreamLicenseSha256": "857c8d5276809c8196b3cd7cb3300324768bfc562b2b6281b06d6865058e186c",
+        "treeSha256": "2514195158c148d296b2e2780773091b54d7f9bade3dd01ed3851da599cb7f49",
+        "localAdaptation": "Delimited local guard defaulting to --quick (20 personas) to prevent token spikes before --n 100 and avoiding overlap with marketingskills; see claude/skills/founder-consumer/NOTICE.md"
+      },
+      {
+        "name": "founder-plan",
+        "group": "strategy",
+        "optionalGroup": true,
+        "origin": "Jakeschincariol/founder-skill",
+        "commit": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d",
+        "license": "MIT",
+        "upstreamSkillSha256": "a1f31d0b0d3186f3628416639d9d3d7e4ba95b39fd956d667eaf7a3d5336abab",
+        "upstreamLicenseSha256": "857c8d5276809c8196b3cd7cb3300324768bfc562b2b6281b06d6865058e186c",
+        "treeSha256": "7a7febcc0c847518538ad38d11454a63821538e91cead6fcfbe9e0d3160250cc",
+        "localAdaptation": "Delimited local guard for curated 4-skill strategy group complementing docs/BRAND.md and .agents/product-marketing.md; see claude/skills/founder-plan/NOTICE.md"
       }
     ],
     "agents": [
